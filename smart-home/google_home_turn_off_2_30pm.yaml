@@ -1,0 +1,31 @@
+# Google Home script editor automation: turn off the TV and lights at 2:30 PM daily.
+#
+# How to use:
+#   1. Go to home.google.com (or the Google Home app) > Automations > + Add > Create
+#      with script editor.
+#   2. Paste this script, then change the device names below to match yours.
+#      Write each one as "Device name - Room name", exactly as Google Home shows it.
+#      The editor autocompletes names as you type.
+#   3. Click Validate, then Save, and make sure the automation is switched on.
+
+metadata:
+  name: Turn off TV and lights at 2:30 PM
+  description: Every day at 2:30 PM, switch off the TV and the smart lights.
+
+automations:
+  - starters:
+      - type: time.schedule
+        at: "14:30"
+        # Optional: only on certain days.
+        # weekdays: [MON, TUE, WED, THU, FRI]
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - Living Room TV - Living Room
+        on: false
+      - type: device.command.OnOff
+        devices:
+          - Ceiling Light - Living Room
+          - Lamp - Bedroom
+          - Kitchen Light - Kitchen
+        on: false
