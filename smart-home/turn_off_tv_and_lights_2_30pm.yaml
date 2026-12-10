@@ -1,0 +1,33 @@
+# Home Assistant automation: turn off the TV and all smart lights at 2:30 PM every day.
+#
+# How to use:
+#   1. Replace media_player.living_room_tv with your TV's entity ID
+#      (Settings > Devices & Services > Entities, search "tv").
+#   2. Paste this into automations.yaml (or Settings > Automations > Create >
+#      three-dot menu > Edit in YAML), then reload automations.
+#   The time uses the time zone set in Settings > System > General.
+
+alias: "Turn off TV and lights at 2:30 PM"
+description: "Daily at 14:30, switch off the TV and every smart light."
+mode: single
+triggers:
+  - trigger: time
+    at: "14:30:00"
+# Optional: limit to certain days by uncommenting this block.
+# conditions:
+#   - condition: time
+#     weekday: [mon, tue, wed, thu, fri]
+actions:
+  - action: media_player.turn_off
+    target:
+      entity_id:
+        - media_player.living_room_tv
+        # - media_player.bedroom_tv
+    continue_on_error: true
+  # If the TV is powered through a smart plug instead, use this:
+  # - action: switch.turn_off
+  #   target:
+  #     entity_id: switch.tv_plug
+  - action: light.turn_off
+    target:
+      entity_id: all
