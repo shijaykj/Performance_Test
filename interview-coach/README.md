@@ -84,7 +84,8 @@ The Claude app has its own **Ask Claude** action, which uses your normal allowan
 ID to include it in a file, and that ID is not published, so you have to add it by hand:
 
 1. Edit the shortcut and find the comment that starts **OPTIONAL UPGRADE**.
-2. Delete the alert, URL, Open URLs, Wait to Return the "Did you copy" menu and the If after it.
+2. Delete the alert, URL, Open URLs, Wait to Return,
+   the "Did you copy" menu and the If after it.
 3. In their place, add **Ask Claude** with the **Prompt** variable, then **Set Variable** named `Reply` with its result.
 
 ## Your data
