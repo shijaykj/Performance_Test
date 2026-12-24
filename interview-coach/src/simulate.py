@@ -16,7 +16,7 @@ class Sim:
             a = s.a[q["ActionIndex"]]; assert a["WFWorkflowActionIdentifier"] == P + "gettext"
             a["WFWorkflowActionParameters"][q["ParameterKey"]] = key
         s.files, s.menus, s.says, s.api, s.reply, s.step, s.t = files, list(menus), list(says), api, clip, step, now
-        s.v, s.o, s.log, s.clip, s.req = {}, {}, [], "", None
+        s.v, s.o, s.log, s.clip, s.req, s.reqs, s.depth, s.ran = {}, {}, [], "", None, [], 0, set()
         try: s.run(0, len(s.a))
         except Exit: s.log.append(("exit",))
         assert not s.menus, f"unused menu choices {s.menus}"
@@ -53,7 +53,7 @@ class Sim:
         if c == 101: return not has
         if c in (0, 2): return (float(s.text(x)) < float(p["WFNumberValue"])) if c == 0 else (float(s.text(x)) > float(p["WFNumberValue"]))
         w = p["WFConditionalActionString"]; t = s.text(x)
-        return {4: t == w, 5: t != w, 8: t.startswith(w)}[c]
+        w = s.text(s.val(w)); return {4: t == w, 5: t != w, 8: t.startswith(w), 9: t.endswith(w), 99: w in t, 999: w not in t}[c]
     def run(s, i, end):
         while i < end:
             a = s.a[i]; n = a["WFWorkflowActionIdentifier"].removeprefix(P); p = a["WFWorkflowActionParameters"]
@@ -63,15 +63,16 @@ class Sim:
                     if s.cond(p): s.run(i + 1, g[1])
                     elif len(g) == 3: s.run(g[1] + 1, g[2])
                 elif n == "choosefrommenu":
-                    c = s.menus.pop(0); s.log.append(("menu", s.text(s.val(p["WFMenuPrompt"])), c))
+                    c = s.menus.pop(0); assert c in "".join(p["WFMenuItems"]), (c, p["WFMenuItems"]); s.log.append(("menu", s.text(s.val(p["WFMenuPrompt"])), c))
                     t = [s.a[j]["WFWorkflowActionParameters"]["WFMenuItemTitle"] for j in g[1:-1]]
                     assert t == p["WFMenuItems"]; k = [j for j, x in enumerate(t) if c in x][0]; s.run(g[1+k] + 1, g[2+k])
                 else:
                     items = s.val(p["WFInput"]) if n == "repeat.each" else range(int(float(s.text(s.val(p["WFRepeatCount"])))))
                     for k, it in enumerate(items if isinstance(items, (list, range)) else [items]):
-                        s.v["Repeat Index"] = k + 1; s.v["Repeat Item"] = it; s.run(i + 1, g[-1])
+                        s.depth += 1; x = f" {s.depth}" if s.depth > 1 else ""   # nested loops get numbered names
+                        s.v["Repeat Index" + x] = k + 1; s.v["Repeat Item" + x] = it; s.run(i + 1, g[-1]); s.depth -= 1
                 i = g[-1] + 1; continue
-            r = s.do(n, {k: s.val(v) for k, v in p.items()}, p)
+            s.ran.add(i); r = s.do(n, {k: s.val(v) for k, v in p.items()}, p)
             if "UUID" in p: s.o[p["UUID"]] = r
             i += 1
     def do(s, n, p, raw):
@@ -98,8 +99,8 @@ class Sim:
         if n == "round": return round(num(p["WFInput"]), 1)
         if n == "getitemfromlist":
             l = p["WFInput"]; l = l if isinstance(l, list) else [l]; k = p["WFItemSpecifier"]
-            return l[0] if k == "First Item" else l[-1] if k == "Last Item" else l[int(p["WFItemIndex"]) - 1]
-        if n == "text.split": return T(p["text"]).split(p["WFTextCustomSeparator"])
+            return l[0] if k == "First Item" else l[-1] if k == "Last Item" else l[int(p["WFItemRangeStart"])-1:int(p["WFItemRangeEnd"])] if k == "Items in Range" else l[int(p["WFItemIndex"]) - 1]
+        if n == "text.split": return T(p["text"]).split(p.get("WFTextCustomSeparator", "\n"))
         if n == "text.combine": return {"Spaces": " ", "New Lines": "\n"}[p["WFTextSeparator"]].join(map(T, p["text"]))
         if n == "text.match": return [m.group(0) for m in regex.finditer(T(p["WFMatchTextPattern"]), T(p["text"]), regex.I)]
         if n == "text.replace": return regex.sub(p["WFReplaceTextFind"], lambda m: p["WFReplaceTextReplace"], T(p["WFInput"]))
@@ -115,7 +116,7 @@ class Sim:
         if n == "getclipboard": return s.clip
         if n in ("notification", "alert", "previewdocument"): s.log.append((n, *[T(v) for k, v in p.items() if k not in ("UUID", "WFAlertActionCancelButtonShown", "WFNotificationActionSound")])); return
         if n == "downloadurl":
-            s.req = json.loads(T(p["WFRequestVariable"])); s.head = p["WFHTTPHeaders"]; return s.api(s.req)
+            s.req = json.loads(T(p["WFRequestVariable"])); s.reqs.append(s.req["messages"][0]["content"]); s.head = p["WFHTTPHeaders"]; return s.api(s.req)
         if n == "detect.dictionary": return p["WFInput"]
         if n == "getvalueforkey": return p["WFInput"].get(p["WFDictionaryKey"])
         raise NotImplementedError(n)
@@ -128,31 +129,99 @@ def mock_reply(prompt):
     n = len(regex.findall(r"\[Q\d+ TOPIC", prompt))
     return "\n".join(f"Q{i} SCORE: {i % 11} | Gap {i}. Improve \"it\"." for i in range(1, n + 1)) + "\nOVERALL: hire\nTOP 3 IMPROVEMENTS: x"
 
+HIST = "interview_question_history.txt"
+KEY = dict(key="sk-ant-test")
+ideal_text = "SPOKEN ANSWER\nI would start with the *evidence*.\nQUESTION: is this a trap?\nSCORE: 3"
+class Claude:
+    """Fake API: answers by request type and writes a different question each time."""
+    def __init__(s): s.n = 0
+    def __call__(s, req):
+        c = req["messages"][0]["content"]; assert "\n" not in c
+        if "completely new interview question" in c: s.n += 1; x = f"QUESTION: Generated {s.n} for {c.split('TOPIC: ')[1].split(' RECENT')[0]}?"
+        elif "SPOKEN ANSWER" in c: x = ideal_text
+        else: return daily_api(req)
+        return {"content": [{"type": "thinking", "thinking": ""}, {"type": "text", "text": x}]}
+kinds = lambda s: ["new" if "completely new interview question" in c else "ideal" if "SPOKEN ANSWER" in c else "score" for c in s.reqs]
+hist = lambda f: [l.split(" | ", 1)[1].split(" :: ") for l in f.get(HIST, "").splitlines()]
+qmenus = lambda s: [e[1].split("\n\n", 1) for e in s.log if e[0] == "menu" and "\n\n" in e[1]]
+shown = lambda s: [e[1] for e in s.log if e[0] == "previewdocument"]
+
+def daily_tests(f):
+    D = "Daily Interview Question"; ran = set()
+    def run(*a, **k):
+        s = Sim(D, *a, **k); ran.update(s.ran); return s
+    MENU = ["Answer by voice", "Type my answer", "View ideal interview answer", "Next question", "Not now"]
+    acts = plistlib.loads((ROOT / f"{D}.xml").read_bytes())["WFWorkflowActions"]
+    lists = [a["WFWorkflowActionParameters"]["WFMenuItems"] for a in acts if "WFMenuItems" in a["WFWorkflowActionParameters"]]
+    assert MENU in lists and ["Practice this answer", "Next question", "Return to question menu"] in lists
+    assert sum(a["WFWorkflowActionIdentifier"].endswith("downloadurl") for a in acts) == 1   # one Claude step
+    # Not now: question is shown and remembered, nothing is sent or logged, nothing is revealed
+    s = run(f, ["Not now"], api=Claude(), **KEY); assert not s.reqs and not rows(f) and len(hist(f)) == 1 and not shown(s) and s.log[0][0] == "notification"
+    q0 = hist(f)[0]
+    # Voice, with awkward characters. Same question as before, and one history line only
+    s = run(f, ["Answer by voice"], [NASTY], api=Claude(), **KEY)
+    r = rows(f); assert kinds(s) == ["score"] and len(r) == 1 and [r[0]["Topic"], r[0]["Question"]] == q0 and r[0]["Score"] == "7" and r[0]["Mode"] == "Daily" and r[0]["Date"] == "2026-12-24"
+    assert s.req["model"] == "claude-opus-5-6" and "GC logs" in s.reqs[0] and s.head["x-api-key"] == "sk-ant-test" and len(hist(f)) == 1
+    assert "Score: 7" in shown(s)[-1] and not any("IDEAL" in x for x in shown(s))
+    # Already answered today
+    s = run(f, ["Stop"]); assert len(rows(f)) == 1
+    # Typed, free route
+    s = run(f, ["Open", "Type my", "Yes"], ["typed"], clip=lambda p: "SCORE: 10/10\nSTRENGTHS: all"); assert rows(f)[-1]["Score"] == "10" and rows(f)[-1]["Answer"] == "typed"
+    s = run(f, ["Open", "Type my", "Yes"], ["typed"]); assert rows(f)[-1]["Score"] == "NA" and rows(f)[-1]["Feedback"] == "Not evaluated."   # copied nothing
+    s = run(f, ["Open", "Type my", "No"], ["typed"]); assert rows(f)[-1]["Score"] == "NA"
+    # API error and refusal fall back to the free route for answers
+    for bad in ({"type": "error", "error": {"message": "invalid x-api-key"}}, {"stop_reason": "refusal", "content": []}):
+        s = run(f, ["Open", "Type my", "Yes"], ["typed"], api=lambda q: bad, clip=lambda p: "SCORE: 0", **KEY); assert rows(f)[-1]["Score"] == "0"
+    # Ideal answer, then each of its three choices, on both routes
+    for auto in (True, False):
+        kw = dict(api=Claude(), **KEY) if auto else dict(clip=lambda p: ideal_text if "SPOKEN" in p else "SCORE: 6")
+        y = [] if auto else ["Yes"]
+        g = {}; s = run(g, ["View", *y, "Practice", *y], ["in my words"], **kw)
+        assert "IDEAL INTERVIEW ANSWER" in shown(s)[0] and hist(g)[0][1] in shown(s)[0] and "SPOKEN ANSWER" in shown(s)[0] and len(shown(s)) == 2
+        assert rows(g)[0]["Mode"] == "Practice" and rows(g)[0]["Answer"] == "in my words" and rows(g)[0]["Score"] == ("7" if auto else "6")
+        if auto: assert kinds(s) == ["ideal", "score"] and hist(g)[0][1] in s.reqs[0] and hist(g)[0][0] in s.reqs[0]
+        g = {}; s = run(g, ["View", *y, "Return", "Not now"], **kw); m = qmenus(s); assert m[0] == m[1] and not rows(g) and len(hist(g)) == 1
+        g = {}; s = run(g, ["View", *y, "Next", "Type my", *y], ["a"], **kw); m = qmenus(s)
+        assert m[0] != m[1] and m[1] == hist(g)[1] and rows(g)[0]["Question"] == m[1][1] and rows(g)[0]["Mode"] == "Daily"
+    for no in (["No"], ["Yes"]):   # reply skipped, or the prompt itself pasted back
+        g = {}; s = run(g, ["View", *no, "Not now"]); assert not shown(s) and "No ideal answer received" in str(s.log)
+    # Next question with a key: Claude writes it, topics rotate, recent questions are sent along
+    g = {}; c = Claude(); s = run(g, ["Next question"] * 50 + ["Not now"], api=c, **KEY); m = qmenus(s)
+    assert len(m) == 51 and m == hist(g) and len({q for _, q in m}) == 51 and kinds(s) == ["new"] * 50
+    assert all(TOPICS[(TOPICS.index(a[0]) + 1) % 4] == b[0] for a, b in zip(m, m[1:])) and all(q == f"Generated {i} for {t}?" for i, (t, q) in enumerate(m[1:], 1))
+    assert "Generated 49 " in s.reqs[-1] and "Generated 10 " in s.reqs[-1] and "Generated 9 " not in s.reqs[-1]   # last 40
+    # Next question for free: every stored question once, no Claude app, then the Claude app writes new ones
+    g = {}; s = run(g, ["Next question"] * 59 + ["Not now"]); m = qmenus(s)
+    assert len({q for _, q in m}) == 60 and not any("Claude app" in str(e) for e in s.log) and all(TOPICS[(TOPICS.index(a[0]) + 1) % 4] == b[0] for a, b in zip(m, m[1:]))
+    s = run(g, ["Next question", "Yes", "Not now"], clip=lambda p: "QUESTION: Brand new one?"); m = qmenus(s); assert m[1][1] == "Brand new one?" and hist(g)[-1] == m[1]
+    s = run(g, ["Next question", "Yes", "Next question", "No", "Not now"], clip=lambda p: "QUESTION: Brand new one?"); m = qmenus(s)
+    assert m[0] == m[1] == m[2] and str(s.log).count("No new question yet") == 2 and len(hist(g)) == 61   # exact repeat, then skipped
+    # Next question when the API fails or repeats itself: stored question instead
+    for bad in ({"error": {"message": "overloaded"}}, {"content": []}, {"content": [{"type": "text", "text": "Sorry"}]}):
+        g = {}; s = run(g, ["Next question", "Not now"], api=lambda q: bad, **KEY); m = qmenus(s); assert m[0] != m[1] and f"{m[1][0]} :: {m[1][1]}" in BANK
+    g = {}; same = lambda q: {"content": [{"type": "text", "text": "QUESTION: Same \"one\"?"}]}
+    s = run(g, ["Next question"] * 3 + ["Not now"], api=same, **KEY); m = qmenus(s); assert m[1][1] == "Same 'one'?" and len({q for _, q in m}) == 4
+    # Existing users: questions in the old log are not offered again
+    old = [b.split(" :: ") for b in BANK[:40]]
+    g = {LOG: "\n".join(['"Date","Mode","Topic","Score","Question","Answer","Feedback"'] + [f'"2026-12-01","Mock","{t}","5","{q}","a","f"' for t, q in old])}
+    s = run(g, ["Next question"] * 19 + ["Not now"]); assert not {q for _, q in qmenus(s)} & {q for _, q in old}
+    # 60 days: no repeats and the topic changes daily, also with extra questions on some days
+    g, seen, last, c = {}, [], None, Claude()
+    for k in range(60):
+        extra = k % 12 == 5
+        s = run(g, ["Next question"] * extra + ["Type my"], ["x"], api=c, now=dt.datetime(2027, 1, 1, 8) + dt.timedelta(days=k), **KEY)
+        m = qmenus(s); seen.append(m[0][1]); assert m[0][0] != last; last = m[0][0]
+    assert len(set(seen)) == 60
+    s = run(g, ["Not now"], now=dt.datetime(2027, 3, 2, 8)); assert len(qmenus(s)) == 1   # stored list used up: starts over
+    missed = [i for i, a in enumerate(acts) if i not in ran and "WFControlFlowMode" not in a["WFWorkflowActionParameters"] and not a["WFWorkflowActionIdentifier"].endswith("comment")]
+    assert not missed, f"actions never reached: {missed}"
+    print(f"Daily: all menu branches passed, every one of its {len(acts)} actions was reached.")
+
 def main():
     D, M, L = "Daily Interview Question", "Mock Interview", "Learning Progress"
     f = {}
     s = Sim(L, f, ["Show"]); assert "No results yet" in str(s.log)
-    # Daily, automatic route, voice, awkward characters
-    s = Sim(D, f, ["voice"], [NASTY], api=daily_api, key="sk-ant-test")
-    assert s.req["model"] == "claude-opus-5-6" and "GC logs" in s.req["messages"][0]["content"] and s.head["x-api-key"] == "sk-ant-test"
-    r = rows(f); assert len(r) == 1 and r[0]["Score"] == "7" and r[0]["Date"] == "2026-12-24" and r[0]["Mode"] == "Daily" and r[0]["Topic"] in TOPICS
-    assert s.log[0][0] == "notification" and r[0]["Question"] in s.log[0][2] and s.log[-1][0] == "previewdocument"
-    # Same day: question is stable and the user is warned; stopping writes nothing
-    s = Sim(D, f, ["Stop"]); assert len(rows(f)) == 1
-    # Free route; the handed-over prompt itself must never be read as a score
-    s = Sim(D, f, ["again", "Type", "Yes"], ["typed"], clip=lambda p: "SCORE: 10/10\nSTRENGTHS: all"); assert rows(f)[-1]["Score"] == "10" and rows(f)[-1]["Question"] == r[0]["Question"]
-    s = Sim(D, f, ["again", "Type", "Yes"], ["typed"], clip=None); assert rows(f)[-1]["Score"] == "NA"
-    s = Sim(D, f, ["again", "Type", "No"], ["typed"]); assert rows(f)[-1]["Score"] == "NA"
-    s = Sim(D, f, ["again", "Not now"]); assert len(rows(f)) == 4
-    # API error and refusal both fall back to the free route
-    for bad in ({"type": "error", "error": {"type": "authentication_error", "message": "invalid x-api-key"}}, {"stop_reason": "refusal", "content": []}):
-        s = Sim(D, f, ["again", "Type", "Yes"], ["typed"], api=lambda q: bad, key="sk-ant-bad", clip=lambda p: "SCORE: 0"); assert rows(f)[-1]["Score"] == "0"
-    # 60 days: every question once, topics rotate daily
-    seen, last = [], None
-    for k in range(60):
-        g = {}; Sim(D, g, ["Type"], ["x"], api=daily_api, key="sk-ant-k", now=dt.datetime(2027, 1, 1, 8) + dt.timedelta(days=k))
-        q = rows(g)[0]; seen.append(q["Question"]); assert q["Topic"] != last; last = q["Topic"]
-    assert len(set(seen)) == 60
+    daily_tests(f)
     # Mock: 1 minute per question, so the clock ends the interview
     for key in (None, "sk-ant-k"):
         for off in range(40):

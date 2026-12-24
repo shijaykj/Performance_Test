@@ -4,7 +4,7 @@ Three Apple Shortcuts and one Home Screen widget. No app, website or server.
 
 | Shortcut | What it does |
 |---|---|
-| **Daily Interview Question** | Sends one senior-level question per day as a notification, takes a voice or typed answer, has Claude score it, and saves the result |
+| **Daily Interview Question** | Sends one senior-level question per day as a notification, takes a voice or typed answer, has Claude score it, and saves the result. The same menu can show an ideal answer or move to a new question |
 | **Mock Interview** | 10 minutes, one question at a time, by voice or typing. Claude scores every answer at the end and suggests improvements |
 | **Learning Progress** | Shows average score, score per topic, weakest topic and what to study next. You can also record a score by hand |
 
@@ -36,6 +36,27 @@ You need iOS 18 or later, the Shortcuts app, the Claude app (signed in), and iCl
 
 Apple does not let a shared shortcut create this for you.
 
+## The Daily Interview Question menu
+
+| Choice | What happens |
+|---|---|
+| Answer by voice / Type my answer | Claude scores the answer and it is saved to the CSV |
+| View ideal interview answer | Claude writes a full model answer. Afterwards you can practice it, go to the next question, or return to the menu |
+| Next question | Moves to the next topic and shows a question you have not seen |
+| Not now | Closes the shortcut |
+
+- **Next question with an API key:** Claude writes a new question and is told your last 40 questions, so it avoids them.
+- **Next question on FREE:** you get an unseen question from the stored 60 at once. When a topic runs out, the shortcut
+  asks the Claude app for a new one, with the usual copy and paste.
+- Practicing after viewing the ideal answer is saved with the mode `Practice`. Learning Progress counts those scores too.
+
+### Update from an earlier version
+
+1. Delete the old **Daily Interview Question**, then add the new file under the same name. Your results stay in iCloud Drive.
+2. Paste your API key again if you use one.
+3. Move the shortcut into the **Interview Coach** folder, so the widget shows it.
+4. Open your morning automation and select the shortcut again.
+
 ## Claude access and cost
 
 | | FREE (default) | Claude API key |
@@ -48,6 +69,8 @@ Estimated API cost with Claude Opus 5.6 ($4 per million input tokens, $20 per mi
 
 - Daily question: about 2 to 3 cents
 - Mock interview: about 5 to 8 cents
+- Ideal answer: about 3 to 5 cents
+- New question written by Claude: about 1 cent
 - 30 daily questions and 8 mock interviews a month: about $1 to $1.50
 
 These are estimates from typical answer lengths, not measured bills. Set a monthly spend limit in the Console.
@@ -61,14 +84,14 @@ The Claude app has its own **Ask Claude** action, which uses your normal allowan
 ID to include it in a file, and that ID is not published, so you have to add it by hand:
 
 1. Edit the shortcut and find the comment that starts **OPTIONAL UPGRADE**.
-2. Delete the alert, URL, Open URLs, Wait to Return and the "Did you copy" menu below it.
+2. Delete the alert, URL, Open URLs, Wait to Return the "Did you copy" menu and the If after it.
 3. In their place, add **Ask Claude** with the **Prompt** variable, then **Set Variable** named `Reply` with its result.
 
 ## Your data
 
 Results are in **Files > iCloud Drive > Shortcuts > `interview_coach_log.csv`**, with the columns
-Date, Mode, Topic, Score, Question, Answer and Feedback. Only the question and your answer go to Claude.
-`NA` means no score was found, and those rows are left out of the averages.
+Date, Mode, Topic, Score, Question, Answer and Feedback. Only the question, your answer and, for a new question, your recent questions go to Claude.
+Every question shown by Daily Interview Question is also kept in `interview_question_history.txt`, in the same folder. `NA` means no score was found, and those rows are left out of the averages.
 
 ## Good to know
 
