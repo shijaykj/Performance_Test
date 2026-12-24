@@ -43,6 +43,11 @@ class Shortcut:
     def settext(self, name, *parts): self.set(name, self.text(*parts))
     # control flow
     def if_(self, note, ref, cond, val=None):
+        # iOS can drop an If's comparison value on import when the input is a named variable that is set in
+        # several places. The output of a Text or Calculate action has one fixed type, so compare that instead.
+        if val is not None and ref["Type"] == "Variable":
+            ref = self.text(ref) if cond in (4, 5, 8, 9, 99, 999) else self.math(ref, "+", "0")
+            note += "\n- Input is the output of the action just above, which holds that variable"
         self.note(note); g = self.uid()
         p = dict(GroupingIdentifier=g, WFControlFlowMode=0, WFCondition=cond, WFInput={"Type": "Variable", "Variable": att(ref)})
         if val is not None: p["WFConditionalActionString" if cond in (4, 5, 8, 9, 99, 999) else "WFNumberValue"] = val
@@ -342,6 +347,7 @@ def mock():
     loop = s.times("--- INTERVIEW LOOP ---\n- Up to 12 questions, stops once 10 minutes have passed", 12)
     t = s.now()
     el = s.act("gettimebetweendates", "Time Between Dates", WFTimeUntilFromDate=tok(start), WFInput=tok(t), WFTimeUntilUnit="Minutes")
+    el = s.math(el, "+", "0")
     g1 = s.if_("- Input uses the minutes since the start", el, 0, "10")
     g2 = s.if_("- Input uses Status\n- Finish now changes it to DONE", V("Status"), 4, "RUNNING")
     s.pick(s.math(s.mod(s.math(V("Offset"), "+", att(V("Repeat Index"))), "60"), "+", "1"))

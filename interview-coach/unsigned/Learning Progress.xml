@@ -1536,12 +1536,42 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Weakest Topic</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>ECC0B27A-2F48-5D30-9B2E-E399AC42DF2E</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
 			<string>is.workflow.actions.comment</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Weakest Topic
-- NONE means the log has no scores</string>
+- NONE means the log has no scores
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1550,7 +1580,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>ECC0B27A-2F48-5D30-9B2E-E399AC42DF2E</string>
+				<string>47B80B51-8C29-51AC-8A9E-A99847628CDC</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -1564,9 +1594,11 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Weakest Topic</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>ECC0B27A-2F48-5D30-9B2E-E399AC42DF2E</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -1611,11 +1643,11 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>ECC0B27A-2F48-5D30-9B2E-E399AC42DF2E</string>
+				<string>47B80B51-8C29-51AC-8A9E-A99847628CDC</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>47B80B51-8C29-51AC-8A9E-A99847628CDC</string>
+				<string>E439C1C2-6E78-5673-B30E-1EDCCCFF5D6F</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1644,7 +1676,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>E439C1C2-6E78-5673-B30E-1EDCCCFF5D6F</string>
+				<string>32668F52-C25A-5DAD-9E87-B9CEC6E8E0F5</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1663,11 +1695,40 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>E439C1C2-6E78-5673-B30E-1EDCCCFF5D6F</string>
+						<string>32668F52-C25A-5DAD-9E87-B9CEC6E8E0F5</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Untried Topic</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>342CC7ED-ED39-5015-BD47-233E4178C7FE</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1677,7 +1738,8 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Untried Topic
-- A topic with no scores comes before the weakest one</string>
+- A topic with no scores comes before the weakest one
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1686,7 +1748,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>32668F52-C25A-5DAD-9E87-B9CEC6E8E0F5</string>
+				<string>C64C88B2-E24E-5C4A-8C7B-105BA8E18D17</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -1700,9 +1762,11 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Untried Topic</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>342CC7ED-ED39-5015-BD47-233E4178C7FE</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -1738,7 +1802,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>342CC7ED-ED39-5015-BD47-233E4178C7FE</string>
+				<string>5119264C-984B-5C91-93CE-B3E8EA3D331E</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1757,7 +1821,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>342CC7ED-ED39-5015-BD47-233E4178C7FE</string>
+						<string>5119264C-984B-5C91-93CE-B3E8EA3D331E</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1770,11 +1834,11 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>32668F52-C25A-5DAD-9E87-B9CEC6E8E0F5</string>
+				<string>C64C88B2-E24E-5C4A-8C7B-105BA8E18D17</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>C64C88B2-E24E-5C4A-8C7B-105BA8E18D17</string>
+				<string>61630A62-A823-5BA6-84C6-87C128333FA3</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1817,7 +1881,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFMatchTextCaseSensitive</key>
 				<false/>
 				<key>UUID</key>
-				<string>5119264C-984B-5C91-93CE-B3E8EA3D331E</string>
+				<string>2B0DF370-30F6-5A0B-A04F-ABB99D03F7AB</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1834,7 +1898,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Matches</string>
 						<key>OutputUUID</key>
-						<string>5119264C-984B-5C91-93CE-B3E8EA3D331E</string>
+						<string>2B0DF370-30F6-5A0B-A04F-ABB99D03F7AB</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1848,7 +1912,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Matches</string>
 						<key>OutputUUID</key>
-						<string>5119264C-984B-5C91-93CE-B3E8EA3D331E</string>
+						<string>2B0DF370-30F6-5A0B-A04F-ABB99D03F7AB</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1856,7 +1920,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFCountType</key>
 				<string>Items</string>
 				<key>UUID</key>
-				<string>61630A62-A823-5BA6-84C6-87C128333FA3</string>
+				<string>25032A4F-AA3B-55E3-B145-2B4ED5A0793B</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1875,13 +1939,13 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Matches</string>
 						<key>OutputUUID</key>
-						<string>5119264C-984B-5C91-93CE-B3E8EA3D331E</string>
+						<string>2B0DF370-30F6-5A0B-A04F-ABB99D03F7AB</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>2B0DF370-30F6-5A0B-A04F-ABB99D03F7AB</string>
+				<string>A3AE8B18-0172-551C-B1F9-E564E7B51840</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1898,7 +1962,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Statistics</string>
 						<key>OutputUUID</key>
-						<string>2B0DF370-30F6-5A0B-A04F-ABB99D03F7AB</string>
+						<string>A3AE8B18-0172-551C-B1F9-E564E7B51840</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1908,7 +1972,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFRoundMode</key>
 				<string>Normal</string>
 				<key>UUID</key>
-				<string>25032A4F-AA3B-55E3-B145-2B4ED5A0793B</string>
+				<string>D1355A43-A04C-5959-99DA-9820E91C48FC</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1931,7 +1995,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFTextSeparator</key>
 				<string>New Lines</string>
 				<key>UUID</key>
-				<string>A3AE8B18-0172-551C-B1F9-E564E7B51840</string>
+				<string>26DC6463-497A-5A93-B491-1AABE3F26ECB</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1952,7 +2016,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 								<key>OutputName</key>
 								<string>Rounded Number</string>
 								<key>OutputUUID</key>
-								<string>25032A4F-AA3B-55E3-B145-2B4ED5A0793B</string>
+								<string>D1355A43-A04C-5959-99DA-9820E91C48FC</string>
 							</dict>
 							<key>{46, 1}</key>
 							<dict>
@@ -1961,7 +2025,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 								<key>OutputName</key>
 								<string>Count</string>
 								<key>OutputUUID</key>
-								<string>61630A62-A823-5BA6-84C6-87C128333FA3</string>
+								<string>25032A4F-AA3B-55E3-B145-2B4ED5A0793B</string>
 							</dict>
 							<key>{73, 1}</key>
 							<dict>
@@ -1970,7 +2034,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 								<key>OutputName</key>
 								<string>Combined Text</string>
 								<key>OutputUUID</key>
-								<string>A3AE8B18-0172-551C-B1F9-E564E7B51840</string>
+								<string>26DC6463-497A-5A93-B491-1AABE3F26ECB</string>
 							</dict>
 							<key>{90, 1}</key>
 							<dict>
@@ -2012,7 +2076,7 @@ STUDY NEXT
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>D1355A43-A04C-5959-99DA-9820E91C48FC</string>
+				<string>0721A715-7905-55BF-BBB8-1E9BCF0F5898</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2029,7 +2093,7 @@ STUDY NEXT
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>D1355A43-A04C-5959-99DA-9820E91C48FC</string>
+						<string>0721A715-7905-55BF-BBB8-1E9BCF0F5898</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>

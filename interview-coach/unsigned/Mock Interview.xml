@@ -474,6 +474,31 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.math</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Time Between Dates</string>
+						<key>OutputUUID</key>
+						<string>1046AEC7-1E28-5FCB-877E-C8995D0E82DB</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFMathOperand</key>
+				<string>0</string>
+				<key>UUID</key>
+				<string>491B9261-F1E5-5D5F-8D84-25E19EC8E9D4</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
 			<string>is.workflow.actions.comment</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
@@ -487,7 +512,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>491B9261-F1E5-5D5F-8D84-25E19EC8E9D4</string>
+				<string>522E7C35-E9E6-578E-96A9-349410AA17E1</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -503,9 +528,9 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 							<key>Type</key>
 							<string>ActionOutput</string>
 							<key>OutputName</key>
-							<string>Time Between Dates</string>
+							<string>Calculation Result</string>
 							<key>OutputUUID</key>
-							<string>1046AEC7-1E28-5FCB-877E-C8995D0E82DB</string>
+							<string>491B9261-F1E5-5D5F-8D84-25E19EC8E9D4</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -517,12 +542,42 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Status</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>DCFE96B0-D992-5BB1-8A7E-ACD269BD7636</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
 			<string>is.workflow.actions.comment</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Status
-- Finish now changes it to DONE</string>
+- Finish now changes it to DONE
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -531,7 +586,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>522E7C35-E9E6-578E-96A9-349410AA17E1</string>
+				<string>A9A42D46-D1A5-5CEB-B69A-6F099A17A58F</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -545,9 +600,11 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Status</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>DCFE96B0-D992-5BB1-8A7E-ACD269BD7636</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -587,7 +644,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>DCFE96B0-D992-5BB1-8A7E-ACD269BD7636</string>
+				<string>36865B9B-0432-56BA-B051-94AD5F6854CB</string>
 			</dict>
 		</dict>
 		<dict>
@@ -604,7 +661,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Calculation Result</string>
 						<key>OutputUUID</key>
-						<string>DCFE96B0-D992-5BB1-8A7E-ACD269BD7636</string>
+						<string>36865B9B-0432-56BA-B051-94AD5F6854CB</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -618,7 +675,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFMathOperand</key>
 				<string>60</string>
 				<key>UUID</key>
-				<string>A9A42D46-D1A5-5CEB-B69A-6F099A17A58F</string>
+				<string>C269DAAC-CB59-5F9D-A1FE-C419B037776C</string>
 			</dict>
 		</dict>
 		<dict>
@@ -635,7 +692,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Calculation Result</string>
 						<key>OutputUUID</key>
-						<string>A9A42D46-D1A5-5CEB-B69A-6F099A17A58F</string>
+						<string>C269DAAC-CB59-5F9D-A1FE-C419B037776C</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -643,7 +700,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFMathOperand</key>
 				<string>1</string>
 				<key>UUID</key>
-				<string>36865B9B-0432-56BA-B051-94AD5F6854CB</string>
+				<string>FAA0CE59-90BD-549E-BCFE-03F6E9AA8727</string>
 			</dict>
 		</dict>
 		<dict>
@@ -687,13 +744,13 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Calculation Result</string>
 						<key>OutputUUID</key>
-						<string>36865B9B-0432-56BA-B051-94AD5F6854CB</string>
+						<string>FAA0CE59-90BD-549E-BCFE-03F6E9AA8727</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>C269DAAC-CB59-5F9D-A1FE-C419B037776C</string>
+				<string>28B53A9E-2DC4-51B5-A35C-96B9DE1BF648</string>
 			</dict>
 		</dict>
 		<dict>
@@ -714,7 +771,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 								<key>OutputName</key>
 								<string>Item from List</string>
 								<key>OutputUUID</key>
-								<string>C269DAAC-CB59-5F9D-A1FE-C419B037776C</string>
+								<string>28B53A9E-2DC4-51B5-A35C-96B9DE1BF648</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -728,7 +785,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFTextCustomSeparator</key>
 				<string> :: </string>
 				<key>UUID</key>
-				<string>FAA0CE59-90BD-549E-BCFE-03F6E9AA8727</string>
+				<string>7049E119-8281-5DFB-A129-F00997068007</string>
 			</dict>
 		</dict>
 		<dict>
@@ -745,7 +802,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Split Text</string>
 						<key>OutputUUID</key>
-						<string>FAA0CE59-90BD-549E-BCFE-03F6E9AA8727</string>
+						<string>7049E119-8281-5DFB-A129-F00997068007</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -753,7 +810,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFItemSpecifier</key>
 				<string>First Item</string>
 				<key>UUID</key>
-				<string>28B53A9E-2DC4-51B5-A35C-96B9DE1BF648</string>
+				<string>B46E5C14-FBE1-5004-8318-5C279F5DAAF3</string>
 			</dict>
 		</dict>
 		<dict>
@@ -772,7 +829,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Item from List</string>
 						<key>OutputUUID</key>
-						<string>28B53A9E-2DC4-51B5-A35C-96B9DE1BF648</string>
+						<string>B46E5C14-FBE1-5004-8318-5C279F5DAAF3</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -793,7 +850,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Split Text</string>
 						<key>OutputUUID</key>
-						<string>FAA0CE59-90BD-549E-BCFE-03F6E9AA8727</string>
+						<string>7049E119-8281-5DFB-A129-F00997068007</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -801,7 +858,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFItemSpecifier</key>
 				<string>Last Item</string>
 				<key>UUID</key>
-				<string>7049E119-8281-5DFB-A129-F00997068007</string>
+				<string>EAFDE679-EC0E-51DE-BD94-DD859B008DAC</string>
 			</dict>
 		</dict>
 		<dict>
@@ -820,7 +877,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Item from List</string>
 						<key>OutputUUID</key>
-						<string>7049E119-8281-5DFB-A129-F00997068007</string>
+						<string>EAFDE679-EC0E-51DE-BD94-DD859B008DAC</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -845,7 +902,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>B46E5C14-FBE1-5004-8318-5C279F5DAAF3</string>
+				<string>125F5BA0-A85D-5FAF-8A20-C160BFDFF2E1</string>
 			</dict>
 		</dict>
 		<dict>
@@ -864,7 +921,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>B46E5C14-FBE1-5004-8318-5C279F5DAAF3</string>
+						<string>125F5BA0-A85D-5FAF-8A20-C160BFDFF2E1</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -887,7 +944,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>EAFDE679-EC0E-51DE-BD94-DD859B008DAC</string>
+				<string>75799CA3-CCB3-52B6-BCEB-5653D488CA36</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFMenuPrompt</key>
@@ -915,9 +972,9 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 								<key>Type</key>
 								<string>ActionOutput</string>
 								<key>OutputName</key>
-								<string>Time Between Dates</string>
+								<string>Calculation Result</string>
 								<key>OutputUUID</key>
-								<string>1046AEC7-1E28-5FCB-877E-C8995D0E82DB</string>
+								<string>491B9261-F1E5-5D5F-8D84-25E19EC8E9D4</string>
 							</dict>
 							<key>{33, 1}</key>
 							<dict>
@@ -950,7 +1007,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>EAFDE679-EC0E-51DE-BD94-DD859B008DAC</string>
+				<string>75799CA3-CCB3-52B6-BCEB-5653D488CA36</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
@@ -965,7 +1022,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFDictateTextStopListening</key>
 				<string>On Tap</string>
 				<key>UUID</key>
-				<string>125F5BA0-A85D-5FAF-8A20-C160BFDFF2E1</string>
+				<string>71EC9424-521B-5D96-8C8A-CCAD12531D37</string>
 			</dict>
 		</dict>
 		<dict>
@@ -984,7 +1041,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Dictated Text</string>
 						<key>OutputUUID</key>
-						<string>125F5BA0-A85D-5FAF-8A20-C160BFDFF2E1</string>
+						<string>71EC9424-521B-5D96-8C8A-CCAD12531D37</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -997,7 +1054,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>EAFDE679-EC0E-51DE-BD94-DD859B008DAC</string>
+				<string>75799CA3-CCB3-52B6-BCEB-5653D488CA36</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
@@ -1034,7 +1091,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFAllowsMultilineText</key>
 				<true/>
 				<key>UUID</key>
-				<string>75799CA3-CCB3-52B6-BCEB-5653D488CA36</string>
+				<string>F7F0A98F-BD97-59E5-B32A-7D7045049941</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1053,7 +1110,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Provided Input</string>
 						<key>OutputUUID</key>
-						<string>75799CA3-CCB3-52B6-BCEB-5653D488CA36</string>
+						<string>F7F0A98F-BD97-59E5-B32A-7D7045049941</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1066,7 +1123,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>EAFDE679-EC0E-51DE-BD94-DD859B008DAC</string>
+				<string>75799CA3-CCB3-52B6-BCEB-5653D488CA36</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
@@ -1085,7 +1142,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>EAFDE679-EC0E-51DE-BD94-DD859B008DAC</string>
+				<string>75799CA3-CCB3-52B6-BCEB-5653D488CA36</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
@@ -1110,7 +1167,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>71EC9424-521B-5D96-8C8A-CCAD12531D37</string>
+				<string>F9713FCD-2D7D-5479-981B-2487BE49C4A4</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1129,7 +1186,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>71EC9424-521B-5D96-8C8A-CCAD12531D37</string>
+						<string>F9713FCD-2D7D-5479-981B-2487BE49C4A4</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1142,11 +1199,40 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>EAFDE679-EC0E-51DE-BD94-DD859B008DAC</string>
+				<string>75799CA3-CCB3-52B6-BCEB-5653D488CA36</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>F7F0A98F-BD97-59E5-B32A-7D7045049941</string>
+				<string>C602E470-82AE-541C-A25A-57B62B2414F9</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Answer</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>5D44F48C-0247-51A9-B7E5-82EF05373ED8</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1156,7 +1242,8 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Answer
-- NONE means skipped or finished, so nothing is recorded</string>
+- NONE means skipped or finished, so nothing is recorded
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1165,7 +1252,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>F9713FCD-2D7D-5479-981B-2487BE49C4A4</string>
+				<string>F38EADF9-1941-51D6-A701-98F020FEFA65</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -1179,9 +1266,11 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Answer</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>5D44F48C-0247-51A9-B7E5-82EF05373ED8</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -1225,7 +1314,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>C602E470-82AE-541C-A25A-57B62B2414F9</string>
+				<string>EF9EFBBD-6BD8-5395-83F7-70F16E49FF18</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1246,7 +1335,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 								<key>OutputName</key>
 								<string>Updated Text</string>
 								<key>OutputUUID</key>
-								<string>C602E470-82AE-541C-A25A-57B62B2414F9</string>
+								<string>EF9EFBBD-6BD8-5395-83F7-70F16E49FF18</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -1264,7 +1353,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>5D44F48C-0247-51A9-B7E5-82EF05373ED8</string>
+				<string>1B86CAAE-ADDC-5B11-A6B9-6D3CE32957BC</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1285,7 +1374,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 								<key>OutputName</key>
 								<string>Updated Text</string>
 								<key>OutputUUID</key>
-								<string>5D44F48C-0247-51A9-B7E5-82EF05373ED8</string>
+								<string>1B86CAAE-ADDC-5B11-A6B9-6D3CE32957BC</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -1303,7 +1392,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>F38EADF9-1941-51D6-A701-98F020FEFA65</string>
+				<string>42C82EF9-94B9-5972-8A63-3EB020B8DAB2</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1322,7 +1411,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Updated Text</string>
 						<key>OutputUUID</key>
-						<string>F38EADF9-1941-51D6-A701-98F020FEFA65</string>
+						<string>42C82EF9-94B9-5972-8A63-3EB020B8DAB2</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1349,7 +1438,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFMathOperand</key>
 				<string>1</string>
 				<key>UUID</key>
-				<string>EF9EFBBD-6BD8-5395-83F7-70F16E49FF18</string>
+				<string>3DE3D49C-2B01-5F3D-B0CC-B731C4A36D16</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1368,7 +1457,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Calculation Result</string>
 						<key>OutputUUID</key>
-						<string>EF9EFBBD-6BD8-5395-83F7-70F16E49FF18</string>
+						<string>3DE3D49C-2B01-5F3D-B0CC-B731C4A36D16</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1401,7 +1490,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>1B86CAAE-ADDC-5B11-A6B9-6D3CE32957BC</string>
+				<string>46A57117-423B-5CCF-93F9-2F12280F1C56</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1420,7 +1509,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>1B86CAAE-ADDC-5B11-A6B9-6D3CE32957BC</string>
+						<string>46A57117-423B-5CCF-93F9-2F12280F1C56</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1453,7 +1542,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>42C82EF9-94B9-5972-8A63-3EB020B8DAB2</string>
+				<string>70671CF3-E2AC-5DB7-92A4-83830B64B060</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1472,7 +1561,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>42C82EF9-94B9-5972-8A63-3EB020B8DAB2</string>
+						<string>70671CF3-E2AC-5DB7-92A4-83830B64B060</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1505,7 +1594,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>3DE3D49C-2B01-5F3D-B0CC-B731C4A36D16</string>
+				<string>8FBA884F-C359-5332-9ED1-1124AE6290BE</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1524,7 +1613,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>3DE3D49C-2B01-5F3D-B0CC-B731C4A36D16</string>
+						<string>8FBA884F-C359-5332-9ED1-1124AE6290BE</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1578,7 +1667,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>46A57117-423B-5CCF-93F9-2F12280F1C56</string>
+				<string>D8895F5C-4044-5357-94AC-657A2B3A3AA1</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1597,7 +1686,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>46A57117-423B-5CCF-93F9-2F12280F1C56</string>
+						<string>D8895F5C-4044-5357-94AC-657A2B3A3AA1</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1610,11 +1699,24 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>F9713FCD-2D7D-5479-981B-2487BE49C4A4</string>
+				<string>F38EADF9-1941-51D6-A701-98F020FEFA65</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>70671CF3-E2AC-5DB7-92A4-83830B64B060</string>
+				<string>EE7EC9F9-A7BA-514F-A580-28D409AA4D2B</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>A9A42D46-D1A5-5CEB-B69A-6F099A17A58F</string>
+				<key>WFControlFlowMode</key>
+				<integer>2</integer>
+				<key>UUID</key>
+				<string>B817080B-02C6-5311-92A4-797265B9AC3B</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1627,20 +1729,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>8FBA884F-C359-5332-9ED1-1124AE6290BE</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>491B9261-F1E5-5D5F-8D84-25E19EC8E9D4</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-				<key>UUID</key>
-				<string>D8895F5C-4044-5357-94AC-657A2B3A3AA1</string>
+				<string>05ECA289-FAD5-5561-B037-31280F290A7D</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1653,7 +1742,30 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>EE7EC9F9-A7BA-514F-A580-28D409AA4D2B</string>
+				<string>5912D9E3-98DF-5A7E-AD4E-037ECBFF52C2</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.math</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>Variable</string>
+						<key>VariableName</key>
+						<string>Answered</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFMathOperand</key>
+				<string>0</string>
+				<key>UUID</key>
+				<string>C579C4CD-30F0-54C0-B815-7DBE959C78EC</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1663,7 +1775,8 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Answered
-- Stop when nothing was answered</string>
+- Stop when nothing was answered
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1672,7 +1785,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>B817080B-02C6-5311-92A4-797265B9AC3B</string>
+				<string>1B42992F-37BA-5A02-98D1-86E6C5379B24</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -1686,9 +1799,11 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Answered</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Calculation Result</string>
+							<key>OutputUUID</key>
+							<string>C579C4CD-30F0-54C0-B815-7DBE959C78EC</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -1733,11 +1848,11 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>B817080B-02C6-5311-92A4-797265B9AC3B</string>
+				<string>1B42992F-37BA-5A02-98D1-86E6C5379B24</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>05ECA289-FAD5-5561-B037-31280F290A7D</string>
+				<string>D0C91227-247F-5CCD-8250-F48DDE17127F</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1760,7 +1875,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 				<key>WFTextSeparator</key>
 				<string>Spaces</string>
 				<key>UUID</key>
-				<string>5912D9E3-98DF-5A7E-AD4E-037ECBFF52C2</string>
+				<string>B1842901-F962-59F9-A5D8-FE6167DCC220</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1781,7 +1896,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 								<key>OutputName</key>
 								<string>Combined Text</string>
 								<key>OutputUUID</key>
-								<string>5912D9E3-98DF-5A7E-AD4E-037ECBFF52C2</string>
+								<string>B1842901-F962-59F9-A5D8-FE6167DCC220</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -1791,7 +1906,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>C579C4CD-30F0-54C0-B815-7DBE959C78EC</string>
+				<string>189E7A92-223C-53F0-9D46-CDDF1B3A76F0</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1810,7 +1925,7 @@ Tap the microphone when you finish speaking. Scoring happens at the end, so it d
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>C579C4CD-30F0-54C0-B815-7DBE959C78EC</string>
+						<string>189E7A92-223C-53F0-9D46-CDDF1B3A76F0</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1864,7 +1979,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>1B42992F-37BA-5A02-98D1-86E6C5379B24</string>
+				<string>D03DA07D-146F-5862-B5C0-79A6308A5B0F</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1883,11 +1998,40 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>1B42992F-37BA-5A02-98D1-86E6C5379B24</string>
+						<string>D03DA07D-146F-5862-B5C0-79A6308A5B0F</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>API Key</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>C5AEF294-1792-5333-80D6-A03FDC8E47C4</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1897,7 +2041,8 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses API Key
-- Only a real key takes the automatic route</string>
+- Only a real key takes the automatic route
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1906,7 +2051,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>D0C91227-247F-5CCD-8250-F48DDE17127F</string>
+				<string>14DFB3C3-C365-5966-88CC-9460FDCDC12D</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -1920,9 +2065,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>API Key</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>C5AEF294-1792-5333-80D6-A03FDC8E47C4</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -1958,7 +2105,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>B1842901-F962-59F9-A5D8-FE6167DCC220</string>
+				<string>F2BE075C-5383-5665-8E8A-D2C56849E96A</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2122,13 +2269,13 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>B1842901-F962-59F9-A5D8-FE6167DCC220</string>
+						<string>F2BE075C-5383-5665-8E8A-D2C56849E96A</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>189E7A92-223C-53F0-9D46-CDDF1B3A76F0</string>
+				<string>4ADCA8CD-E208-59E2-A824-46944BFA42CC</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2145,13 +2292,13 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Contents of URL</string>
 						<key>OutputUUID</key>
-						<string>189E7A92-223C-53F0-9D46-CDDF1B3A76F0</string>
+						<string>4ADCA8CD-E208-59E2-A824-46944BFA42CC</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>D03DA07D-146F-5862-B5C0-79A6308A5B0F</string>
+				<string>883B16C8-0CBC-5400-A33E-091BE6766237</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2168,7 +2315,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Dictionary</string>
 						<key>OutputUUID</key>
-						<string>D03DA07D-146F-5862-B5C0-79A6308A5B0F</string>
+						<string>883B16C8-0CBC-5400-A33E-091BE6766237</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2178,7 +2325,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFDictionaryKey</key>
 				<string>content</string>
 				<key>UUID</key>
-				<string>C5AEF294-1792-5333-80D6-A03FDC8E47C4</string>
+				<string>D7093BD3-0859-55A4-B013-B543A3131074</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2196,7 +2343,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>14DFB3C3-C365-5966-88CC-9460FDCDC12D</string>
+				<string>A49A824D-668C-58B0-8EE3-E9FFA7BE2AD0</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -2214,7 +2361,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 							<key>OutputName</key>
 							<string>Dictionary Value</string>
 							<key>OutputUUID</key>
-							<string>C5AEF294-1792-5333-80D6-A03FDC8E47C4</string>
+							<string>D7093BD3-0859-55A4-B013-B543A3131074</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -2238,7 +2385,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>F2BE075C-5383-5665-8E8A-D2C56849E96A</string>
+				<string>66A2705D-3522-5006-8381-9A01D6A9E963</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFInput</key>
@@ -2250,7 +2397,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Dictionary Value</string>
 						<key>OutputUUID</key>
-						<string>C5AEF294-1792-5333-80D6-A03FDC8E47C4</string>
+						<string>D7093BD3-0859-55A4-B013-B543A3131074</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2279,7 +2426,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFDictionaryKey</key>
 				<string>text</string>
 				<key>UUID</key>
-				<string>4ADCA8CD-E208-59E2-A824-46944BFA42CC</string>
+				<string>CEF7AAB8-A1C6-59FF-9EB6-AB59E6356845</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2297,7 +2444,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>883B16C8-0CBC-5400-A33E-091BE6766237</string>
+				<string>FE0B6F04-9EA6-524F-A476-8252F511870E</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -2315,7 +2462,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 							<key>OutputName</key>
 							<string>Dictionary Value</string>
 							<key>OutputUUID</key>
-							<string>4ADCA8CD-E208-59E2-A824-46944BFA42CC</string>
+							<string>CEF7AAB8-A1C6-59FF-9EB6-AB59E6356845</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -2339,7 +2486,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Dictionary Value</string>
 						<key>OutputUUID</key>
-						<string>4ADCA8CD-E208-59E2-A824-46944BFA42CC</string>
+						<string>CEF7AAB8-A1C6-59FF-9EB6-AB59E6356845</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2352,11 +2499,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>883B16C8-0CBC-5400-A33E-091BE6766237</string>
+				<string>FE0B6F04-9EA6-524F-A476-8252F511870E</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>D7093BD3-0859-55A4-B013-B543A3131074</string>
+				<string>7D11E479-152B-5700-869A-5DC24A071BF1</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2365,11 +2512,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>F2BE075C-5383-5665-8E8A-D2C56849E96A</string>
+				<string>66A2705D-3522-5006-8381-9A01D6A9E963</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>A49A824D-668C-58B0-8EE3-E9FFA7BE2AD0</string>
+				<string>1419EEB1-9E02-5E7C-9579-EB579435F789</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2378,7 +2525,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>14DFB3C3-C365-5966-88CC-9460FDCDC12D</string>
+				<string>A49A824D-668C-58B0-8EE3-E9FFA7BE2AD0</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 			</dict>
@@ -2397,7 +2544,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Dictionary</string>
 						<key>OutputUUID</key>
-						<string>D03DA07D-146F-5862-B5C0-79A6308A5B0F</string>
+						<string>883B16C8-0CBC-5400-A33E-091BE6766237</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2407,7 +2554,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFDictionaryKey</key>
 				<string>error</string>
 				<key>UUID</key>
-				<string>66A2705D-3522-5006-8381-9A01D6A9E963</string>
+				<string>C7842111-6769-570C-B91D-8DD1FC93DD58</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2430,7 +2577,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 								<key>OutputName</key>
 								<string>Dictionary Value</string>
 								<key>OutputUUID</key>
-								<string>66A2705D-3522-5006-8381-9A01D6A9E963</string>
+								<string>C7842111-6769-570C-B91D-8DD1FC93DD58</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -2447,11 +2594,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>14DFB3C3-C365-5966-88CC-9460FDCDC12D</string>
+				<string>A49A824D-668C-58B0-8EE3-E9FFA7BE2AD0</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>CEF7AAB8-A1C6-59FF-9EB6-AB59E6356845</string>
+				<string>47AA31DA-2716-504B-AE01-F5B8D336F3EA</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2460,11 +2607,40 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>D0C91227-247F-5CCD-8250-F48DDE17127F</string>
+				<string>14DFB3C3-C365-5966-88CC-9460FDCDC12D</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>FE0B6F04-9EA6-524F-A476-8252F511870E</string>
+				<string>3447F885-615D-59AC-A124-48B3BD5E4F14</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Reply</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>CE2F5B53-B4AF-55BB-B37B-3A775DD13503</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2474,7 +2650,8 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Reply
-- NONE means there is no automatic reply, so use the free Claude app route</string>
+- NONE means there is no automatic reply, so use the free Claude app route
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2483,7 +2660,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>7D11E479-152B-5700-869A-5DC24A071BF1</string>
+				<string>E1D6A7D7-6468-5A1E-BE59-D6B812D69570</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -2497,9 +2674,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Reply</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>CE2F5B53-B4AF-55BB-B37B-3A775DD13503</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -2553,7 +2732,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFURLActionURL</key>
 				<string>https://claude.ai/new</string>
 				<key>UUID</key>
-				<string>1419EEB1-9E02-5E7C-9579-EB579435F789</string>
+				<string>9D12165E-34BA-5CEC-8C2F-8172C299DEAA</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2570,7 +2749,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>URL</string>
 						<key>OutputUUID</key>
-						<string>1419EEB1-9E02-5E7C-9579-EB579435F789</string>
+						<string>9D12165E-34BA-5CEC-8C2F-8172C299DEAA</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2598,7 +2777,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>C7842111-6769-570C-B91D-8DD1FC93DD58</string>
+				<string>8362CE37-8D45-533C-A908-EA850E0195DB</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFMenuPrompt</key>
@@ -2616,7 +2795,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>C7842111-6769-570C-B91D-8DD1FC93DD58</string>
+				<string>8362CE37-8D45-533C-A908-EA850E0195DB</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
@@ -2629,7 +2808,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>47AA31DA-2716-504B-AE01-F5B8D336F3EA</string>
+				<string>6B33FD6A-2378-5A42-9649-B61BF6647E6C</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2648,7 +2827,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Clipboard</string>
 						<key>OutputUUID</key>
-						<string>47AA31DA-2716-504B-AE01-F5B8D336F3EA</string>
+						<string>6B33FD6A-2378-5A42-9649-B61BF6647E6C</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2661,7 +2840,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>C7842111-6769-570C-B91D-8DD1FC93DD58</string>
+				<string>8362CE37-8D45-533C-A908-EA850E0195DB</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
@@ -2686,7 +2865,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>3447F885-615D-59AC-A124-48B3BD5E4F14</string>
+				<string>EDD2C475-E03E-5F24-B1C7-41390F5D6F76</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2705,7 +2884,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>3447F885-615D-59AC-A124-48B3BD5E4F14</string>
+						<string>EDD2C475-E03E-5F24-B1C7-41390F5D6F76</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2718,11 +2897,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>C7842111-6769-570C-B91D-8DD1FC93DD58</string>
+				<string>8362CE37-8D45-533C-A908-EA850E0195DB</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>CE2F5B53-B4AF-55BB-B37B-3A775DD13503</string>
+				<string>08E584B9-A0BF-5537-9D6D-A6F07B1AB76D</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2731,11 +2910,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>7D11E479-152B-5700-869A-5DC24A071BF1</string>
+				<string>E1D6A7D7-6468-5A1E-BE59-D6B812D69570</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>E1D6A7D7-6468-5A1E-BE59-D6B812D69570</string>
+				<string>64BCC1B2-E5FE-556E-8082-86E4BD900EE1</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2772,7 +2951,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>9D12165E-34BA-5CEC-8C2F-8172C299DEAA</string>
+				<string>A54BFB66-0083-5CC9-8C22-A1DDB3E2A101</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2791,7 +2970,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Updated Text</string>
 						<key>OutputUUID</key>
-						<string>9D12165E-34BA-5CEC-8C2F-8172C299DEAA</string>
+						<string>A54BFB66-0083-5CC9-8C22-A1DDB3E2A101</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2820,7 +2999,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFGetFilePath</key>
 				<string>interview_coach_log.csv</string>
 				<key>UUID</key>
-				<string>8362CE37-8D45-533C-A908-EA850E0195DB</string>
+				<string>0AAF2427-0E7F-5423-99D9-58906A20CBFC</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2839,7 +3018,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>File</string>
 						<key>OutputUUID</key>
-						<string>8362CE37-8D45-533C-A908-EA850E0195DB</string>
+						<string>0AAF2427-0E7F-5423-99D9-58906A20CBFC</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2862,7 +3041,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>6B33FD6A-2378-5A42-9649-B61BF6647E6C</string>
+				<string>12542945-7FB4-571F-A6EA-33BE0C610B68</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -2904,7 +3083,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>EDD2C475-E03E-5F24-B1C7-41390F5D6F76</string>
+				<string>A0C9066A-5AAA-51B4-A10B-4486AEA57FE2</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2931,7 +3110,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 								<key>OutputName</key>
 								<string>Text</string>
 								<key>OutputUUID</key>
-								<string>EDD2C475-E03E-5F24-B1C7-41390F5D6F76</string>
+								<string>A0C9066A-5AAA-51B4-A10B-4486AEA57FE2</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -2948,11 +3127,11 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>6B33FD6A-2378-5A42-9649-B61BF6647E6C</string>
+				<string>12542945-7FB4-571F-A6EA-33BE0C610B68</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>08E584B9-A0BF-5537-9D6D-A6F07B1AB76D</string>
+				<string>B2D5C1EB-D792-5438-9F31-330DAC9BB145</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2972,7 +3151,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>64BCC1B2-E5FE-556E-8082-86E4BD900EE1</string>
+				<string>6F407C45-A896-5E11-8381-515C276D9342</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFRepeatCount</key>
@@ -3021,7 +3200,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>A54BFB66-0083-5CC9-8C22-A1DDB3E2A101</string>
+				<string>FDE114C8-CDF8-5814-9C57-1B1C5908EDE7</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3040,7 +3219,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Item from List</string>
 						<key>OutputUUID</key>
-						<string>A54BFB66-0083-5CC9-8C22-A1DDB3E2A101</string>
+						<string>FDE114C8-CDF8-5814-9C57-1B1C5908EDE7</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3079,7 +3258,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>0AAF2427-0E7F-5423-99D9-58906A20CBFC</string>
+				<string>F6925638-7CDD-54E3-9E69-98BA09A33439</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3114,7 +3293,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>12542945-7FB4-571F-A6EA-33BE0C610B68</string>
+				<string>3B59D947-915D-54D4-B91B-19F954EB3791</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3135,245 +3314,6 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>A0C9066A-5AAA-51B4-A10B-4486AEA57FE2</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFVariableName</key>
-				<string>Score</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Text</string>
-						<key>OutputUUID</key>
-						<string>A0C9066A-5AAA-51B4-A10B-4486AEA57FE2</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.text.match</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>text</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>attachmentsByRange</key>
-						<dict>
-							<key>{0, 1}</key>
-							<dict>
-								<key>Type</key>
-								<string>Variable</string>
-								<key>VariableName</key>
-								<string>Plain Reply</string>
-							</dict>
-						</dict>
-						<key>string</key>
-						<string>￼</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-				<key>WFMatchTextPattern</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>attachmentsByRange</key>
-						<dict>
-							<key>{7, 1}</key>
-							<dict>
-								<key>Type</key>
-								<string>Variable</string>
-								<key>VariableName</key>
-								<string>Repeat Index</string>
-							</dict>
-						</dict>
-						<key>string</key>
-						<string>(?&lt;=\bQ￼ SCORE:\s{0,3})(10|[0-9])\b</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-				<key>WFMatchTextCaseSensitive</key>
-				<false/>
-				<key>UUID</key>
-				<string>B2D5C1EB-D792-5438-9F31-330DAC9BB145</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.count</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Matches</string>
-						<key>OutputUUID</key>
-						<string>B2D5C1EB-D792-5438-9F31-330DAC9BB145</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>Input</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Matches</string>
-						<key>OutputUUID</key>
-						<string>B2D5C1EB-D792-5438-9F31-330DAC9BB145</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFCountType</key>
-				<string>Items</string>
-				<key>UUID</key>
-				<string>6F407C45-A896-5E11-8381-515C276D9342</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.comment</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFCommentActionText</key>
-				<string>- Input uses the number of matches
-- Score uses the first match</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>FDE114C8-CDF8-5814-9C57-1B1C5908EDE7</string>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFCondition</key>
-				<integer>2</integer>
-				<key>WFInput</key>
-				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
-					<dict>
-						<key>Value</key>
-						<dict>
-							<key>Type</key>
-							<string>ActionOutput</string>
-							<key>OutputName</key>
-							<string>Count</string>
-							<key>OutputUUID</key>
-							<string>6F407C45-A896-5E11-8381-515C276D9342</string>
-						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
-					</dict>
-				</dict>
-				<key>WFNumberValue</key>
-				<string>0</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.getitemfromlist</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Matches</string>
-						<key>OutputUUID</key>
-						<string>B2D5C1EB-D792-5438-9F31-330DAC9BB145</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFItemSpecifier</key>
-				<string>First Item</string>
-				<key>UUID</key>
-				<string>F6925638-7CDD-54E3-9E69-98BA09A33439</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFVariableName</key>
-				<string>Score</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Item from List</string>
-						<key>OutputUUID</key>
-						<string>F6925638-7CDD-54E3-9E69-98BA09A33439</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>FDE114C8-CDF8-5814-9C57-1B1C5908EDE7</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-				<key>UUID</key>
-				<string>3B59D947-915D-54D4-B91B-19F954EB3791</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFTextActionText</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>attachmentsByRange</key>
-						<dict/>
-						<key>string</key>
-						<string>Not evaluated</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-				<key>UUID</key>
 				<string>046B3E6E-5B49-5FF0-87AD-EBE4ADBE56A9</string>
 			</dict>
 		</dict>
@@ -3383,7 +3323,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFVariableName</key>
-				<string>Feedback</string>
+				<string>Score</string>
 				<key>WFInput</key>
 				<dict>
 					<key>Value</key>
@@ -3440,7 +3380,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 							</dict>
 						</dict>
 						<key>string</key>
-						<string>(?&lt;=\bQ￼ SCORE:[^|\n]{0,20}\|)[^\n]+</string>
+						<string>(?&lt;=\bQ￼ SCORE:\s{0,3})(10|[0-9])\b</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenString</string>
@@ -3497,7 +3437,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses the number of matches
-- Feedback uses the first match</string>
+- Score uses the first match</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3565,7 +3505,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFVariableName</key>
-				<string>Feedback</string>
+				<string>Score</string>
 				<key>WFInput</key>
 				<dict>
 					<key>Value</key>
@@ -3593,6 +3533,245 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<integer>2</integer>
 				<key>UUID</key>
 				<string>5DF09EED-1949-5263-AC97-3B5918B49FE8</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict/>
+						<key>string</key>
+						<string>Not evaluated</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>36ED629B-F00E-5795-944B-EF11194924F0</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.setvariable</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFVariableName</key>
+				<string>Feedback</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Text</string>
+						<key>OutputUUID</key>
+						<string>36ED629B-F00E-5795-944B-EF11194924F0</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.text.match</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>text</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Plain Reply</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>WFMatchTextPattern</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{7, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Repeat Index</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>(?&lt;=\bQ￼ SCORE:[^|\n]{0,20}\|)[^\n]+</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>WFMatchTextCaseSensitive</key>
+				<false/>
+				<key>UUID</key>
+				<string>A4E4B664-1382-5F8E-9C37-64E868753747</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.count</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Matches</string>
+						<key>OutputUUID</key>
+						<string>A4E4B664-1382-5F8E-9C37-64E868753747</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>Input</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Matches</string>
+						<key>OutputUUID</key>
+						<string>A4E4B664-1382-5F8E-9C37-64E868753747</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFCountType</key>
+				<string>Items</string>
+				<key>UUID</key>
+				<string>DD2AAC9D-D85F-5536-830A-3363FEA761FC</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.comment</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFCommentActionText</key>
+				<string>- Input uses the number of matches
+- Feedback uses the first match</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>A8002DD7-733F-5BD4-A61A-BB7C69DF55D5</string>
+				<key>WFControlFlowMode</key>
+				<integer>0</integer>
+				<key>WFCondition</key>
+				<integer>2</integer>
+				<key>WFInput</key>
+				<dict>
+					<key>Type</key>
+					<string>Variable</string>
+					<key>Variable</key>
+					<dict>
+						<key>Value</key>
+						<dict>
+							<key>Type</key>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Count</string>
+							<key>OutputUUID</key>
+							<string>DD2AAC9D-D85F-5536-830A-3363FEA761FC</string>
+						</dict>
+						<key>WFSerializationType</key>
+						<string>WFTextTokenAttachment</string>
+					</dict>
+				</dict>
+				<key>WFNumberValue</key>
+				<string>0</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getitemfromlist</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Matches</string>
+						<key>OutputUUID</key>
+						<string>A4E4B664-1382-5F8E-9C37-64E868753747</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFItemSpecifier</key>
+				<string>First Item</string>
+				<key>UUID</key>
+				<string>8E30A3FB-9AFD-5A98-B255-FBC8340CFA00</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.setvariable</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFVariableName</key>
+				<string>Feedback</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Item from List</string>
+						<key>OutputUUID</key>
+						<string>8E30A3FB-9AFD-5A98-B255-FBC8340CFA00</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>A8002DD7-733F-5BD4-A61A-BB7C69DF55D5</string>
+				<key>WFControlFlowMode</key>
+				<integer>2</integer>
+				<key>UUID</key>
+				<string>77E57C4B-F0DB-53B7-9521-1193B08B2911</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3629,7 +3808,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>36ED629B-F00E-5795-944B-EF11194924F0</string>
+				<string>0E8FED50-DB72-5143-AE1E-8A857A80CC4E</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3650,7 +3829,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 								<key>OutputName</key>
 								<string>Updated Text</string>
 								<key>OutputUUID</key>
-								<string>36ED629B-F00E-5795-944B-EF11194924F0</string>
+								<string>0E8FED50-DB72-5143-AE1E-8A857A80CC4E</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -3668,7 +3847,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>A4E4B664-1382-5F8E-9C37-64E868753747</string>
+				<string>E4165672-5640-5109-8F91-D8B7DE55E1D8</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3689,7 +3868,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 								<key>OutputName</key>
 								<string>Updated Text</string>
 								<key>OutputUUID</key>
-								<string>A4E4B664-1382-5F8E-9C37-64E868753747</string>
+								<string>E4165672-5640-5109-8F91-D8B7DE55E1D8</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -3707,7 +3886,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>DD2AAC9D-D85F-5536-830A-3363FEA761FC</string>
+				<string>99A56B3D-2FD6-537E-98E6-5E97F562D6CB</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3726,7 +3905,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Updated Text</string>
 						<key>OutputUUID</key>
-						<string>DD2AAC9D-D85F-5536-830A-3363FEA761FC</string>
+						<string>99A56B3D-2FD6-537E-98E6-5E97F562D6CB</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3772,7 +3951,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 								<key>OutputName</key>
 								<string>Item from List</string>
 								<key>OutputUUID</key>
-								<string>0AAF2427-0E7F-5423-99D9-58906A20CBFC</string>
+								<string>F6925638-7CDD-54E3-9E69-98BA09A33439</string>
 							</dict>
 							<key>{24, 1}</key>
 							<dict>
@@ -3781,7 +3960,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 								<key>OutputName</key>
 								<string>Item from List</string>
 								<key>OutputUUID</key>
-								<string>12542945-7FB4-571F-A6EA-33BE0C610B68</string>
+								<string>3B59D947-915D-54D4-B91B-19F954EB3791</string>
 							</dict>
 							<key>{28, 1}</key>
 							<dict>
@@ -3798,7 +3977,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>A8002DD7-733F-5BD4-A61A-BB7C69DF55D5</string>
+				<string>BB537D9F-531D-58ED-916B-BFA948D0A50B</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3825,7 +4004,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 								<key>OutputName</key>
 								<string>Text</string>
 								<key>OutputUUID</key>
-								<string>A8002DD7-733F-5BD4-A61A-BB7C69DF55D5</string>
+								<string>BB537D9F-531D-58ED-916B-BFA948D0A50B</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -3842,11 +4021,11 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>64BCC1B2-E5FE-556E-8082-86E4BD900EE1</string>
+				<string>6F407C45-A896-5E11-8381-515C276D9342</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>8E30A3FB-9AFD-5A98-B255-FBC8340CFA00</string>
+				<string>0E237982-0679-53E5-8498-020DB31B8193</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3892,7 +4071,7 @@ Questions answered: ￼
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>77E57C4B-F0DB-53B7-9521-1193B08B2911</string>
+				<string>BB220C28-EE4C-56A7-9B14-00381EBEF2BA</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3909,7 +4088,7 @@ Questions answered: ￼
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>77E57C4B-F0DB-53B7-9521-1193B08B2911</string>
+						<string>BB220C28-EE4C-56A7-9B14-00381EBEF2BA</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>

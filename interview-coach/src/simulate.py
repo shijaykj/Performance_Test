@@ -217,7 +217,22 @@ def daily_tests(f):
     assert not missed, f"actions never reached: {missed}"
     print(f"Daily: all menu branches passed, every one of its {len(acts)} actions was reached.")
 
+def check_if_inputs():
+    """Every If that compares a value must read the output of an action with a fixed type (see build.py)."""
+    n = 0
+    for f in sorted(ROOT.glob("*.xml")):
+        acts = plistlib.loads(f.read_bytes())["WFWorkflowActions"]
+        made = {a["WFWorkflowActionParameters"].get("UUID"): a["WFWorkflowActionIdentifier"].removeprefix(P) for a in acts}
+        for i, a in enumerate(acts):
+            p = a["WFWorkflowActionParameters"]
+            if a["WFWorkflowActionIdentifier"] != P + "conditional" or p["WFControlFlowMode"] or p["WFCondition"] in (100, 101): continue
+            v = p["WFInput"]["Variable"]["Value"]; text = p["WFCondition"] in (4, 5, 8, 9, 99, 999)
+            assert v["Type"] == "ActionOutput" and made[v["OutputUUID"]] in (("gettext",) if text else ("math", "count")), (f.name, i, v)
+            assert p["WFConditionalActionString" if text else "WFNumberValue"]; n += 1
+    print(f"If inputs: all {n} comparisons read a fixed-type output.")
+
 def main():
+    check_if_inputs()
     D, M, L = "Daily Interview Question", "Mock Interview", "Learning Progress"
     f = {}
     s = Sim(L, f, ["Show"]); assert "No results yet" in str(s.log)

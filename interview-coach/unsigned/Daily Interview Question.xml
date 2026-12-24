@@ -1319,43 +1319,31 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.comment</string>
+			<string>is.workflow.actions.gettext</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
-				<key>WFCommentActionText</key>
-				<string>- Input uses Action</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>0554F3B4-AB4D-551F-81A2-98D0B5DC411E</string>
-				<key>WFControlFlowMode</key>
-				<integer>0</integer>
-				<key>WFCondition</key>
-				<integer>4</integer>
-				<key>WFInput</key>
+				<key>WFTextActionText</key>
 				<dict>
-					<key>Type</key>
-					<string>Variable</string>
-					<key>Variable</key>
+					<key>Value</key>
 					<dict>
-						<key>Value</key>
+						<key>attachmentsByRange</key>
 						<dict>
-							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Action</string>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Action</string>
+							</dict>
 						</dict>
-						<key>WFSerializationType</key>
-						<string>WFTextTokenAttachment</string>
+						<key>string</key>
+						<string>￼</string>
 					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
 				</dict>
-				<key>WFConditionalActionString</key>
-				<string>MENU</string>
+				<key>UUID</key>
+				<string>0554F3B4-AB4D-551F-81A2-98D0B5DC411E</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1364,8 +1352,8 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFCommentActionText</key>
-				<string>- Input uses Notify
-- The notification is sent once per run</string>
+				<string>- Input uses Action
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1388,9 +1376,85 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Notify</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>0554F3B4-AB4D-551F-81A2-98D0B5DC411E</string>
+						</dict>
+						<key>WFSerializationType</key>
+						<string>WFTextTokenAttachment</string>
+					</dict>
+				</dict>
+				<key>WFConditionalActionString</key>
+				<string>MENU</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Notify</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>F44985D2-0FD5-521C-92CE-233AC3BCEDB6</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.comment</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFCommentActionText</key>
+				<string>- Input uses Notify
+- The notification is sent once per run
+- Input is the output of the action just above, which holds that variable</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>6165F91B-BFCA-518D-BE8E-271FD8B2BA40</string>
+				<key>WFControlFlowMode</key>
+				<integer>0</integer>
+				<key>WFCondition</key>
+				<integer>4</integer>
+				<key>WFInput</key>
+				<dict>
+					<key>Type</key>
+					<string>Variable</string>
+					<key>Variable</key>
+					<dict>
+						<key>Value</key>
+						<dict>
+							<key>Type</key>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>F44985D2-0FD5-521C-92CE-233AC3BCEDB6</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -1467,7 +1531,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>F44985D2-0FD5-521C-92CE-233AC3BCEDB6</string>
+				<string>A37C9386-6CDC-55C2-9AF1-421C741787EF</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1486,7 +1550,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>F44985D2-0FD5-521C-92CE-233AC3BCEDB6</string>
+						<string>A37C9386-6CDC-55C2-9AF1-421C741787EF</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1499,11 +1563,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>01B9FA75-1913-573E-86A1-D644432EF496</string>
+				<string>6165F91B-BFCA-518D-BE8E-271FD8B2BA40</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>6165F91B-BFCA-518D-BE8E-271FD8B2BA40</string>
+				<string>6C7D368E-ED78-5A08-9DED-685CA9487E8C</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1522,7 +1586,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>A37C9386-6CDC-55C2-9AF1-421C741787EF</string>
+				<string>51CD2FD1-A595-5CBB-8A92-804AAEB85C19</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFMenuPrompt</key>
@@ -1570,7 +1634,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>A37C9386-6CDC-55C2-9AF1-421C741787EF</string>
+				<string>51CD2FD1-A595-5CBB-8A92-804AAEB85C19</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
@@ -1590,120 +1654,6 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<dict/>
 						<key>string</key>
 						<string>VOICE</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-				<key>UUID</key>
-				<string>6C7D368E-ED78-5A08-9DED-685CA9487E8C</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFVariableName</key>
-				<string>Action</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Text</string>
-						<key>OutputUUID</key>
-						<string>6C7D368E-ED78-5A08-9DED-685CA9487E8C</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.choosefrommenu</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>A37C9386-6CDC-55C2-9AF1-421C741787EF</string>
-				<key>WFControlFlowMode</key>
-				<integer>1</integer>
-				<key>WFMenuItemTitle</key>
-				<string>Type my answer</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFTextActionText</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>attachmentsByRange</key>
-						<dict/>
-						<key>string</key>
-						<string>TYPE</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-				<key>UUID</key>
-				<string>51CD2FD1-A595-5CBB-8A92-804AAEB85C19</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFVariableName</key>
-				<string>Action</string>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>Type</key>
-						<string>ActionOutput</string>
-						<key>OutputName</key>
-						<string>Text</string>
-						<key>OutputUUID</key>
-						<string>51CD2FD1-A595-5CBB-8A92-804AAEB85C19</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.choosefrommenu</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>A37C9386-6CDC-55C2-9AF1-421C741787EF</string>
-				<key>WFControlFlowMode</key>
-				<integer>1</integer>
-				<key>WFMenuItemTitle</key>
-				<string>View ideal interview answer</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFTextActionText</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>attachmentsByRange</key>
-						<dict/>
-						<key>string</key>
-						<string>IDEAL</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenString</string>
@@ -1741,11 +1691,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>A37C9386-6CDC-55C2-9AF1-421C741787EF</string>
+				<string>51CD2FD1-A595-5CBB-8A92-804AAEB85C19</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
-				<string>Next question</string>
+				<string>Type my answer</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1760,7 +1710,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>attachmentsByRange</key>
 						<dict/>
 						<key>string</key>
-						<string>NEXT PICK</string>
+						<string>TYPE</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenString</string>
@@ -1798,7 +1748,121 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>A37C9386-6CDC-55C2-9AF1-421C741787EF</string>
+				<string>51CD2FD1-A595-5CBB-8A92-804AAEB85C19</string>
+				<key>WFControlFlowMode</key>
+				<integer>1</integer>
+				<key>WFMenuItemTitle</key>
+				<string>View ideal interview answer</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict/>
+						<key>string</key>
+						<string>IDEAL</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>00AB9E88-B530-5FC7-98BD-FD0B06D4D165</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.setvariable</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFVariableName</key>
+				<string>Action</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Text</string>
+						<key>OutputUUID</key>
+						<string>00AB9E88-B530-5FC7-98BD-FD0B06D4D165</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.choosefrommenu</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>51CD2FD1-A595-5CBB-8A92-804AAEB85C19</string>
+				<key>WFControlFlowMode</key>
+				<integer>1</integer>
+				<key>WFMenuItemTitle</key>
+				<string>Next question</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict/>
+						<key>string</key>
+						<string>NEXT PICK</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>C217D717-2F6C-5D97-8968-B6A06B94C0AF</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.setvariable</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFVariableName</key>
+				<string>Action</string>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>Type</key>
+						<string>ActionOutput</string>
+						<key>OutputName</key>
+						<string>Text</string>
+						<key>OutputUUID</key>
+						<string>C217D717-2F6C-5D97-8968-B6A06B94C0AF</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.choosefrommenu</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>51CD2FD1-A595-5CBB-8A92-804AAEB85C19</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
@@ -1817,11 +1881,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>A37C9386-6CDC-55C2-9AF1-421C741787EF</string>
+				<string>51CD2FD1-A595-5CBB-8A92-804AAEB85C19</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>00AB9E88-B530-5FC7-98BD-FD0B06D4D165</string>
+				<string>C485FECC-B9F9-5B46-88E5-799A2147756C</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1830,11 +1894,40 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>0554F3B4-AB4D-551F-81A2-98D0B5DC411E</string>
+				<string>01B9FA75-1913-573E-86A1-D644432EF496</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>C217D717-2F6C-5D97-8968-B6A06B94C0AF</string>
+				<string>04F1DA72-474E-5974-8359-44C46436FCEE</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Action</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>6C309958-FEDD-512A-BFA5-0119BBE1C8E0</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1844,7 +1937,8 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Action
-- Sets Answer, then moves on to scoring</string>
+- Sets Answer, then moves on to scoring
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1853,7 +1947,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>C485FECC-B9F9-5B46-88E5-799A2147756C</string>
+				<string>011F8435-5331-50A3-A55C-9D9392370739</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -1867,9 +1961,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Action</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>6C309958-FEDD-512A-BFA5-0119BBE1C8E0</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -1887,7 +1983,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFDictateTextStopListening</key>
 				<string>On Tap</string>
 				<key>UUID</key>
-				<string>04F1DA72-474E-5974-8359-44C46436FCEE</string>
+				<string>6B983072-D2D7-52F7-A16A-35B518E5260E</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1914,7 +2010,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 								<key>OutputName</key>
 								<string>Dictated Text</string>
 								<key>OutputUUID</key>
-								<string>04F1DA72-474E-5974-8359-44C46436FCEE</string>
+								<string>6B983072-D2D7-52F7-A16A-35B518E5260E</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -1924,7 +2020,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>6C309958-FEDD-512A-BFA5-0119BBE1C8E0</string>
+				<string>81EEEC61-B9B4-5963-8580-4DDAEE68A340</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1943,7 +2039,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Provided Input</string>
 						<key>OutputUUID</key>
-						<string>6C309958-FEDD-512A-BFA5-0119BBE1C8E0</string>
+						<string>81EEEC61-B9B4-5963-8580-4DDAEE68A340</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -1968,7 +2064,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>011F8435-5331-50A3-A55C-9D9392370739</string>
+				<string>5AEEE5A0-DE35-5349-B81A-01030CB76DB0</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1987,7 +2083,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>011F8435-5331-50A3-A55C-9D9392370739</string>
+						<string>5AEEE5A0-DE35-5349-B81A-01030CB76DB0</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2000,11 +2096,40 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>C485FECC-B9F9-5B46-88E5-799A2147756C</string>
+				<string>011F8435-5331-50A3-A55C-9D9392370739</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>6B983072-D2D7-52F7-A16A-35B518E5260E</string>
+				<string>2F58ACEE-F44F-5BD3-B83C-85655AD2798F</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Action</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>67FAFB7E-6C60-54BF-A6EC-8CFCAFF65626</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2014,7 +2139,8 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Action
-- Sets Answer, then moves on to scoring</string>
+- Sets Answer, then moves on to scoring
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2023,7 +2149,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>81EEEC61-B9B4-5963-8580-4DDAEE68A340</string>
+				<string>878DC5E2-CE6D-5843-8979-CD4CD250C14C</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -2037,9 +2163,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Action</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>67FAFB7E-6C60-54BF-A6EC-8CFCAFF65626</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -2079,7 +2207,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFAllowsMultilineText</key>
 				<true/>
 				<key>UUID</key>
-				<string>5AEEE5A0-DE35-5349-B81A-01030CB76DB0</string>
+				<string>C723C292-4843-5E6E-8659-7A20AD343420</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2098,7 +2226,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Provided Input</string>
 						<key>OutputUUID</key>
-						<string>5AEEE5A0-DE35-5349-B81A-01030CB76DB0</string>
+						<string>C723C292-4843-5E6E-8659-7A20AD343420</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2123,7 +2251,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>2F58ACEE-F44F-5BD3-B83C-85655AD2798F</string>
+				<string>82121204-EF62-5B2D-A173-2EF731AF4236</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2142,7 +2270,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>2F58ACEE-F44F-5BD3-B83C-85655AD2798F</string>
+						<string>82121204-EF62-5B2D-A173-2EF731AF4236</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2155,11 +2283,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>81EEEC61-B9B4-5963-8580-4DDAEE68A340</string>
+				<string>878DC5E2-CE6D-5843-8979-CD4CD250C14C</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>67FAFB7E-6C60-54BF-A6EC-8CFCAFF65626</string>
+				<string>18761902-5555-5E3F-B001-616A8F3A7524</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2180,7 +2308,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>878DC5E2-CE6D-5843-8979-CD4CD250C14C</string>
+				<string>F73264C5-51F4-5276-9AFD-620F1ED7D550</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2199,7 +2327,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>878DC5E2-CE6D-5843-8979-CD4CD250C14C</string>
+						<string>F73264C5-51F4-5276-9AFD-620F1ED7D550</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2224,7 +2352,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>C723C292-4843-5E6E-8659-7A20AD343420</string>
+				<string>1968164A-1332-5753-B9EC-C43B1953526D</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2243,7 +2371,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>C723C292-4843-5E6E-8659-7A20AD343420</string>
+						<string>1968164A-1332-5753-B9EC-C43B1953526D</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2268,7 +2396,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>82121204-EF62-5B2D-A173-2EF731AF4236</string>
+				<string>0C72FA22-3D7A-54F7-92BF-E1DE7F9BC3C0</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2287,11 +2415,40 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>82121204-EF62-5B2D-A173-2EF731AF4236</string>
+						<string>0C72FA22-3D7A-54F7-92BF-E1DE7F9BC3C0</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Action</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>AA348B9F-E3D7-588B-8310-D44021042134</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2302,7 +2459,8 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFCommentActionText</key>
 				<string>--- PICK A QUESTION ---
 - Input uses Action
-- Covers both today's first question and Next question</string>
+- Covers both today's first question and Next question
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2311,7 +2469,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>18761902-5555-5E3F-B001-616A8F3A7524</string>
+				<string>04625DEC-607B-5CD5-98C5-FA4C787CD16E</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -2325,9 +2483,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Action</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>AA348B9F-E3D7-588B-8310-D44021042134</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -2357,7 +2517,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFMathOperand</key>
 				<string>1</string>
 				<key>UUID</key>
-				<string>F73264C5-51F4-5276-9AFD-620F1ED7D550</string>
+				<string>F6AC6FF9-DE30-5948-9E92-081C101DB0A1</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2374,7 +2534,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Calculation Result</string>
 						<key>OutputUUID</key>
-						<string>F73264C5-51F4-5276-9AFD-620F1ED7D550</string>
+						<string>F6AC6FF9-DE30-5948-9E92-081C101DB0A1</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2388,7 +2548,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFMathOperand</key>
 				<string>60</string>
 				<key>UUID</key>
-				<string>1968164A-1332-5753-B9EC-C43B1953526D</string>
+				<string>7051D28C-1435-56EE-B36F-97DF5775A29A</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2407,7 +2567,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Calculation Result</string>
 						<key>OutputUUID</key>
-						<string>1968164A-1332-5753-B9EC-C43B1953526D</string>
+						<string>7051D28C-1435-56EE-B36F-97DF5775A29A</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2434,7 +2594,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFMathOperand</key>
 				<string>1</string>
 				<key>UUID</key>
-				<string>0C72FA22-3D7A-54F7-92BF-E1DE7F9BC3C0</string>
+				<string>3A9BEE59-7C23-5F0F-AA8E-EF9286812610</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2467,13 +2627,13 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Calculation Result</string>
 						<key>OutputUUID</key>
-						<string>0C72FA22-3D7A-54F7-92BF-E1DE7F9BC3C0</string>
+						<string>3A9BEE59-7C23-5F0F-AA8E-EF9286812610</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>AA348B9F-E3D7-588B-8310-D44021042134</string>
+				<string>3BA44A41-91E6-59BA-82AD-A65113A8F3E9</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2494,7 +2654,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 								<key>OutputName</key>
 								<string>Item from List</string>
 								<key>OutputUUID</key>
-								<string>AA348B9F-E3D7-588B-8310-D44021042134</string>
+								<string>3BA44A41-91E6-59BA-82AD-A65113A8F3E9</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -2508,7 +2668,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFTextCustomSeparator</key>
 				<string> :: </string>
 				<key>UUID</key>
-				<string>04625DEC-607B-5CD5-98C5-FA4C787CD16E</string>
+				<string>E0F8FC65-8634-5068-8ED9-C17E5A18F8F0</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2525,7 +2685,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Split Text</string>
 						<key>OutputUUID</key>
-						<string>04625DEC-607B-5CD5-98C5-FA4C787CD16E</string>
+						<string>E0F8FC65-8634-5068-8ED9-C17E5A18F8F0</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2533,7 +2693,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFItemSpecifier</key>
 				<string>First Item</string>
 				<key>UUID</key>
-				<string>F6AC6FF9-DE30-5948-9E92-081C101DB0A1</string>
+				<string>BA2C8934-1313-5EEE-A17C-86EEF0D3CF05</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2552,7 +2712,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Item from List</string>
 						<key>OutputUUID</key>
-						<string>F6AC6FF9-DE30-5948-9E92-081C101DB0A1</string>
+						<string>BA2C8934-1313-5EEE-A17C-86EEF0D3CF05</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2573,7 +2733,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Split Text</string>
 						<key>OutputUUID</key>
-						<string>04625DEC-607B-5CD5-98C5-FA4C787CD16E</string>
+						<string>E0F8FC65-8634-5068-8ED9-C17E5A18F8F0</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2581,7 +2741,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFItemSpecifier</key>
 				<string>Last Item</string>
 				<key>UUID</key>
-				<string>7051D28C-1435-56EE-B36F-97DF5775A29A</string>
+				<string>07B089F6-38FC-5B55-A1AA-C86BBED21C34</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2600,7 +2760,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Item from List</string>
 						<key>OutputUUID</key>
-						<string>7051D28C-1435-56EE-B36F-97DF5775A29A</string>
+						<string>07B089F6-38FC-5B55-A1AA-C86BBED21C34</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2641,7 +2801,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>3A9BEE59-7C23-5F0F-AA8E-EF9286812610</string>
+				<string>AE6EE12B-8E2C-5D08-B864-8D23820BC6CE</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2681,11 +2841,40 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>3BA44A41-91E6-59BA-82AD-A65113A8F3E9</string>
+				<string>2D738487-4A75-5850-91D4-EC3E0BB1D422</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFRepeatCount</key>
 				<integer>15</integer>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Backup</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>39383391-D679-553B-8FED-C36C38D25A91</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2695,7 +2884,8 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Backup
-- NONE means still looking</string>
+- NONE means still looking
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2704,7 +2894,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>E0F8FC65-8634-5068-8ED9-C17E5A18F8F0</string>
+				<string>D7D2B568-46B8-5FCA-A06B-E0BCD4551E58</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -2718,9 +2908,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Backup</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>39383391-D679-553B-8FED-C36C38D25A91</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -2750,7 +2942,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFMathOperand</key>
 				<string>1</string>
 				<key>UUID</key>
-				<string>BA2C8934-1313-5EEE-A17C-86EEF0D3CF05</string>
+				<string>19A2F084-75E4-53F3-BD70-B5585A8538B8</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2783,13 +2975,13 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Calculation Result</string>
 						<key>OutputUUID</key>
-						<string>BA2C8934-1313-5EEE-A17C-86EEF0D3CF05</string>
+						<string>19A2F084-75E4-53F3-BD70-B5585A8538B8</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>07B089F6-38FC-5B55-A1AA-C86BBED21C34</string>
+				<string>23C671CC-5C71-5D7D-A28D-A5730FA83254</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2810,7 +3002,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 								<key>OutputName</key>
 								<string>Item from List</string>
 								<key>OutputUUID</key>
-								<string>07B089F6-38FC-5B55-A1AA-C86BBED21C34</string>
+								<string>23C671CC-5C71-5D7D-A28D-A5730FA83254</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -2824,7 +3016,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFTextCustomSeparator</key>
 				<string> :: </string>
 				<key>UUID</key>
-				<string>AE6EE12B-8E2C-5D08-B864-8D23820BC6CE</string>
+				<string>9CDC8D91-D520-5EC8-B585-B433ADC446B5</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2841,7 +3033,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Split Text</string>
 						<key>OutputUUID</key>
-						<string>AE6EE12B-8E2C-5D08-B864-8D23820BC6CE</string>
+						<string>9CDC8D91-D520-5EC8-B585-B433ADC446B5</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2849,7 +3041,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFItemSpecifier</key>
 				<string>First Item</string>
 				<key>UUID</key>
-				<string>2D738487-4A75-5850-91D4-EC3E0BB1D422</string>
+				<string>F604049C-53C1-5A57-A832-BF39E891F3CD</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2868,7 +3060,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Item from List</string>
 						<key>OutputUUID</key>
-						<string>2D738487-4A75-5850-91D4-EC3E0BB1D422</string>
+						<string>F604049C-53C1-5A57-A832-BF39E891F3CD</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2889,7 +3081,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Split Text</string>
 						<key>OutputUUID</key>
-						<string>AE6EE12B-8E2C-5D08-B864-8D23820BC6CE</string>
+						<string>9CDC8D91-D520-5EC8-B585-B433ADC446B5</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2897,7 +3089,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFItemSpecifier</key>
 				<string>Last Item</string>
 				<key>UUID</key>
-				<string>39383391-D679-553B-8FED-C36C38D25A91</string>
+				<string>4B9E3294-87DB-5778-89B3-9C9DDB98D583</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2916,7 +3108,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Item from List</string>
 						<key>OutputUUID</key>
-						<string>39383391-D679-553B-8FED-C36C38D25A91</string>
+						<string>4B9E3294-87DB-5778-89B3-9C9DDB98D583</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -2939,7 +3131,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>D7D2B568-46B8-5FCA-A06B-E0BCD4551E58</string>
+				<string>2BFF8575-BBF3-5461-A9F4-A9313A64F92C</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -2957,7 +3149,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 							<key>OutputName</key>
 							<string>Text</string>
 							<key>OutputUUID</key>
-							<string>3A9BEE59-7C23-5F0F-AA8E-EF9286812610</string>
+							<string>AE6EE12B-8E2C-5D08-B864-8D23820BC6CE</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -3012,11 +3204,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>D7D2B568-46B8-5FCA-A06B-E0BCD4551E58</string>
+				<string>2BFF8575-BBF3-5461-A9F4-A9313A64F92C</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>19A2F084-75E4-53F3-BD70-B5585A8538B8</string>
+				<string>A80D333E-88ED-5958-87F0-DE016B8A7599</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3039,7 +3231,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFMathOperand</key>
 				<string>4</string>
 				<key>UUID</key>
-				<string>23C671CC-5C71-5D7D-A28D-A5730FA83254</string>
+				<string>BC16D690-0162-5034-8BAF-31845DE8FB53</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3056,7 +3248,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Calculation Result</string>
 						<key>OutputUUID</key>
-						<string>23C671CC-5C71-5D7D-A28D-A5730FA83254</string>
+						<string>BC16D690-0162-5034-8BAF-31845DE8FB53</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3070,7 +3262,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFMathOperand</key>
 				<string>60</string>
 				<key>UUID</key>
-				<string>9CDC8D91-D520-5EC8-B585-B433ADC446B5</string>
+				<string>FD01E3C4-FDD9-5494-AB06-2DC58B411B88</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3089,7 +3281,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Calculation Result</string>
 						<key>OutputUUID</key>
-						<string>9CDC8D91-D520-5EC8-B585-B433ADC446B5</string>
+						<string>FD01E3C4-FDD9-5494-AB06-2DC58B411B88</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3102,11 +3294,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>E0F8FC65-8634-5068-8ED9-C17E5A18F8F0</string>
+				<string>D7D2B568-46B8-5FCA-A06B-E0BCD4551E58</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>F604049C-53C1-5A57-A832-BF39E891F3CD</string>
+				<string>F620CB41-CC62-51C6-9FBC-BE3C057FCBB9</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3115,11 +3307,40 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>3BA44A41-91E6-59BA-82AD-A65113A8F3E9</string>
+				<string>2D738487-4A75-5850-91D4-EC3E0BB1D422</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>4B9E3294-87DB-5778-89B3-9C9DDB98D583</string>
+				<string>634AF834-28D7-5FC4-97E5-B1D134E7A738</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Action</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>0A6F661C-7F02-584C-8163-A7FA58BB81FD</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3129,7 +3350,8 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Action
-- Today's first question always comes from the stored list</string>
+- Today's first question always comes from the stored list
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3138,7 +3360,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>2BFF8575-BBF3-5461-A9F4-A9313A64F92C</string>
+				<string>3D7FB1A4-F84D-50D2-BCE9-FAA01670B120</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -3152,9 +3374,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Action</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>0A6F661C-7F02-584C-8163-A7FA58BB81FD</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -3166,12 +3390,42 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Backup</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>915BAC5A-67A3-5AC6-815F-B0762221ABC0</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
 			<string>is.workflow.actions.comment</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Backup
-- When all were shown, start over with the stored one for today</string>
+- When all were shown, start over with the stored one for today
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3180,7 +3434,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>A80D333E-88ED-5958-87F0-DE016B8A7599</string>
+				<string>9E15EF43-E040-5E38-844E-7D653AB72620</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -3194,9 +3448,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Backup</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>915BAC5A-67A3-5AC6-815F-B0762221ABC0</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -3233,11 +3489,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>A80D333E-88ED-5958-87F0-DE016B8A7599</string>
+				<string>9E15EF43-E040-5E38-844E-7D653AB72620</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>BC16D690-0162-5034-8BAF-31845DE8FB53</string>
+				<string>BD7249DC-5610-518B-9AB6-5910FCC6B793</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3246,7 +3502,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>2BFF8575-BBF3-5461-A9F4-A9313A64F92C</string>
+				<string>3D7FB1A4-F84D-50D2-BCE9-FAA01670B120</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 			</dict>
@@ -3288,7 +3544,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFTextSeparator</key>
 				<string>New Lines</string>
 				<key>UUID</key>
-				<string>FD01E3C4-FDD9-5494-AB06-2DC58B411B88</string>
+				<string>8E984D57-16C2-5964-A846-1B0BD43993AF</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3305,7 +3561,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Split Text</string>
 						<key>OutputUUID</key>
-						<string>FD01E3C4-FDD9-5494-AB06-2DC58B411B88</string>
+						<string>8E984D57-16C2-5964-A846-1B0BD43993AF</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3319,7 +3575,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Split Text</string>
 						<key>OutputUUID</key>
-						<string>FD01E3C4-FDD9-5494-AB06-2DC58B411B88</string>
+						<string>8E984D57-16C2-5964-A846-1B0BD43993AF</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3327,7 +3583,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFCountType</key>
 				<string>Items</string>
 				<key>UUID</key>
-				<string>F620CB41-CC62-51C6-9FBC-BE3C057FCBB9</string>
+				<string>776DE431-E16F-50F7-8BBE-33013523467F</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3338,7 +3594,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFNumberActionNumber</key>
 				<string>1</string>
 				<key>UUID</key>
-				<string>634AF834-28D7-5FC4-97E5-B1D134E7A738</string>
+				<string>4DC44976-CC0C-5131-BB5A-8F4BBDF955BB</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3357,7 +3613,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Number</string>
 						<key>OutputUUID</key>
-						<string>634AF834-28D7-5FC4-97E5-B1D134E7A738</string>
+						<string>4DC44976-CC0C-5131-BB5A-8F4BBDF955BB</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3379,7 +3635,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>0A6F661C-7F02-584C-8163-A7FA58BB81FD</string>
+				<string>9FBB13F9-EA7E-5D57-860A-D99898AD7A63</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -3397,7 +3653,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 							<key>OutputName</key>
 							<string>Count</string>
 							<key>OutputUUID</key>
-							<string>F620CB41-CC62-51C6-9FBC-BE3C057FCBB9</string>
+							<string>776DE431-E16F-50F7-8BBE-33013523467F</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -3421,7 +3677,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Count</string>
 						<key>OutputUUID</key>
-						<string>F620CB41-CC62-51C6-9FBC-BE3C057FCBB9</string>
+						<string>776DE431-E16F-50F7-8BBE-33013523467F</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3431,7 +3687,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFMathOperation</key>
 				<string>-</string>
 				<key>UUID</key>
-				<string>3D7FB1A4-F84D-50D2-BCE9-FAA01670B120</string>
+				<string>595A4C13-09CB-58B4-B742-0C10125D8880</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3450,7 +3706,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Calculation Result</string>
 						<key>OutputUUID</key>
-						<string>3D7FB1A4-F84D-50D2-BCE9-FAA01670B120</string>
+						<string>595A4C13-09CB-58B4-B742-0C10125D8880</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3463,11 +3719,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>0A6F661C-7F02-584C-8163-A7FA58BB81FD</string>
+				<string>9FBB13F9-EA7E-5D57-860A-D99898AD7A63</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>915BAC5A-67A3-5AC6-815F-B0762221ABC0</string>
+				<string>7EA08CB2-910C-5C97-A123-5B6EB6847C91</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3484,7 +3740,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Split Text</string>
 						<key>OutputUUID</key>
-						<string>FD01E3C4-FDD9-5494-AB06-2DC58B411B88</string>
+						<string>8E984D57-16C2-5964-A846-1B0BD43993AF</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3512,13 +3768,13 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Count</string>
 						<key>OutputUUID</key>
-						<string>F620CB41-CC62-51C6-9FBC-BE3C057FCBB9</string>
+						<string>776DE431-E16F-50F7-8BBE-33013523467F</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>9E15EF43-E040-5E38-844E-7D653AB72620</string>
+				<string>43710834-3CAD-522C-A679-403ECC174C48</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3535,7 +3791,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Item from List</string>
 						<key>OutputUUID</key>
-						<string>9E15EF43-E040-5E38-844E-7D653AB72620</string>
+						<string>43710834-3CAD-522C-A679-403ECC174C48</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3543,7 +3799,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFTextSeparator</key>
 				<string>New Lines</string>
 				<key>UUID</key>
-				<string>BD7249DC-5610-518B-9AB6-5910FCC6B793</string>
+				<string>D16520A2-CCA1-5A18-9B9C-397791DD5939</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3564,7 +3820,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 								<key>OutputName</key>
 								<string>Combined Text</string>
 								<key>OutputUUID</key>
-								<string>BD7249DC-5610-518B-9AB6-5910FCC6B793</string>
+								<string>D16520A2-CCA1-5A18-9B9C-397791DD5939</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -3582,7 +3838,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>8E984D57-16C2-5964-A846-1B0BD43993AF</string>
+				<string>168EF640-0853-52BF-A9F9-5466286D894E</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3603,7 +3859,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 								<key>OutputName</key>
 								<string>Updated Text</string>
 								<key>OutputUUID</key>
-								<string>8E984D57-16C2-5964-A846-1B0BD43993AF</string>
+								<string>168EF640-0853-52BF-A9F9-5466286D894E</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -3621,7 +3877,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>776DE431-E16F-50F7-8BBE-33013523467F</string>
+				<string>2969C5CD-936A-532E-B794-701B7F23E27A</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3642,7 +3898,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 								<key>OutputName</key>
 								<string>Updated Text</string>
 								<key>OutputUUID</key>
-								<string>776DE431-E16F-50F7-8BBE-33013523467F</string>
+								<string>2969C5CD-936A-532E-B794-701B7F23E27A</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -3660,7 +3916,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>4DC44976-CC0C-5131-BB5A-8F4BBDF955BB</string>
+				<string>216BC1A5-3E62-53ED-A9DE-B32D70C4C5AA</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3679,7 +3935,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Updated Text</string>
 						<key>OutputUUID</key>
-						<string>4DC44976-CC0C-5131-BB5A-8F4BBDF955BB</string>
+						<string>216BC1A5-3E62-53ED-A9DE-B32D70C4C5AA</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3719,7 +3975,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>9FBB13F9-EA7E-5D57-860A-D99898AD7A63</string>
+				<string>59263FE6-9BD2-59A7-836D-FCB25DF6FE79</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3738,7 +3994,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>9FBB13F9-EA7E-5D57-860A-D99898AD7A63</string>
+						<string>59263FE6-9BD2-59A7-836D-FCB25DF6FE79</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3751,11 +4007,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>2BFF8575-BBF3-5461-A9F4-A9313A64F92C</string>
+				<string>3D7FB1A4-F84D-50D2-BCE9-FAA01670B120</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>595A4C13-09CB-58B4-B742-0C10125D8880</string>
+				<string>E2377F50-5B94-50BB-9B36-3D0362A03E62</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3764,11 +4020,40 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>18761902-5555-5E3F-B001-616A8F3A7524</string>
+				<string>04625DEC-607B-5CD5-98C5-FA4C787CD16E</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>7EA08CB2-910C-5C97-A123-5B6EB6847C91</string>
+				<string>F21B6D1B-08C2-5E6C-9527-64991ED92BD7</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Action</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>B9696F4F-9326-5706-BD8E-CEBC4F1CE829</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3778,7 +4063,8 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Action
-- Prompt uses Topic, Question and Answer</string>
+- Prompt uses Topic, Question and Answer
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3787,7 +4073,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>43710834-3CAD-522C-A679-403ECC174C48</string>
+				<string>579DFD12-05DB-573A-BD7D-A17928CD5E3E</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -3801,9 +4087,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Action</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>B9696F4F-9326-5706-BD8E-CEBC4F1CE829</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -3847,7 +4135,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>D16520A2-CCA1-5A18-9B9C-397791DD5939</string>
+				<string>013961A2-6AB9-5DD4-95AD-F81098F7A9B2</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3868,7 +4156,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 								<key>OutputName</key>
 								<string>Updated Text</string>
 								<key>OutputUUID</key>
-								<string>D16520A2-CCA1-5A18-9B9C-397791DD5939</string>
+								<string>013961A2-6AB9-5DD4-95AD-F81098F7A9B2</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -3886,7 +4174,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>168EF640-0853-52BF-A9F9-5466286D894E</string>
+				<string>DFD9AF0D-193E-532A-A1F2-BAAF38564474</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3907,7 +4195,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 								<key>OutputName</key>
 								<string>Updated Text</string>
 								<key>OutputUUID</key>
-								<string>168EF640-0853-52BF-A9F9-5466286D894E</string>
+								<string>DFD9AF0D-193E-532A-A1F2-BAAF38564474</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -3925,7 +4213,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>2969C5CD-936A-532E-B794-701B7F23E27A</string>
+				<string>02A8BC51-CC66-585C-99BE-9E46151A4F47</string>
 			</dict>
 		</dict>
 		<dict>
@@ -3944,7 +4232,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Updated Text</string>
 						<key>OutputUUID</key>
-						<string>2969C5CD-936A-532E-B794-701B7F23E27A</string>
+						<string>02A8BC51-CC66-585C-99BE-9E46151A4F47</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -3991,7 +4279,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>216BC1A5-3E62-53ED-A9DE-B32D70C4C5AA</string>
+				<string>76FAB125-DEA5-5878-8E3B-A27234F46B6D</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4010,7 +4298,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>216BC1A5-3E62-53ED-A9DE-B32D70C4C5AA</string>
+						<string>76FAB125-DEA5-5878-8E3B-A27234F46B6D</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -4023,11 +4311,40 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>43710834-3CAD-522C-A679-403ECC174C48</string>
+				<string>579DFD12-05DB-573A-BD7D-A17928CD5E3E</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>59263FE6-9BD2-59A7-836D-FCB25DF6FE79</string>
+				<string>17E7EE0C-83BC-59EB-871D-73F1EFEBF1D4</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Action</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>FE26B49B-68BB-5D34-9E7C-A8D09B9E17E7</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4037,7 +4354,8 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Action
-- Prompt uses Topic and Question</string>
+- Prompt uses Topic and Question
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4046,7 +4364,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>E2377F50-5B94-50BB-9B36-3D0362A03E62</string>
+				<string>0A6735EB-AEB8-5352-81DA-D397B3C18B98</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -4060,9 +4378,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Action</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>FE26B49B-68BB-5D34-9E7C-A8D09B9E17E7</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -4105,7 +4425,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>F21B6D1B-08C2-5E6C-9527-64991ED92BD7</string>
+				<string>21A1A1FF-E032-5D0A-B007-695B266D4D4E</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4124,7 +4444,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>F21B6D1B-08C2-5E6C-9527-64991ED92BD7</string>
+						<string>21A1A1FF-E032-5D0A-B007-695B266D4D4E</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -4137,11 +4457,40 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>E2377F50-5B94-50BB-9B36-3D0362A03E62</string>
+				<string>0A6735EB-AEB8-5352-81DA-D397B3C18B98</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>B9696F4F-9326-5706-BD8E-CEBC4F1CE829</string>
+				<string>EBEAF7D2-25DF-5FC4-9F15-663114C4F9C7</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Action</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>C207DA2B-7C82-5CE8-9099-2E8F0B3B1852</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4151,7 +4500,8 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Action
-- Today's first question does not need Claude</string>
+- Today's first question does not need Claude
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4160,7 +4510,7 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>579DFD12-05DB-573A-BD7D-A17928CD5E3E</string>
+				<string>012F0409-F785-57FB-B0E4-59C69691022F</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -4174,9 +4524,11 @@ Stored in the shortcut, so it needs no network. Edit any line, but keep the 'Top
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Action</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>C207DA2B-7C82-5CE8-9099-2E8F0B3B1852</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -4233,7 +4585,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>013961A2-6AB9-5DD4-95AD-F81098F7A9B2</string>
+				<string>BCDE028D-E58E-5B85-B100-6472BE1405C5</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4252,11 +4604,40 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>013961A2-6AB9-5DD4-95AD-F81098F7A9B2</string>
+						<string>BCDE028D-E58E-5B85-B100-6472BE1405C5</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>API Key</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>48C27961-8728-5968-9797-5BE0A60E188E</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4266,7 +4647,8 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses API Key
-- Only a real key takes the automatic route</string>
+- Only a real key takes the automatic route
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4275,7 +4657,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>DFD9AF0D-193E-532A-A1F2-BAAF38564474</string>
+				<string>6931AE27-13A1-52CF-A85D-D61B0421CA32</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -4289,9 +4671,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>API Key</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>48C27961-8728-5968-9797-5BE0A60E188E</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -4327,7 +4711,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>02A8BC51-CC66-585C-99BE-9E46151A4F47</string>
+				<string>74711EF1-BBED-5B16-8F0A-F4D9CB560824</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4491,13 +4875,13 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>02A8BC51-CC66-585C-99BE-9E46151A4F47</string>
+						<string>74711EF1-BBED-5B16-8F0A-F4D9CB560824</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>76FAB125-DEA5-5878-8E3B-A27234F46B6D</string>
+				<string>CB7BAF36-65E7-58F3-B23E-4BDA777E9E42</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4514,13 +4898,13 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Contents of URL</string>
 						<key>OutputUUID</key>
-						<string>76FAB125-DEA5-5878-8E3B-A27234F46B6D</string>
+						<string>CB7BAF36-65E7-58F3-B23E-4BDA777E9E42</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>17E7EE0C-83BC-59EB-871D-73F1EFEBF1D4</string>
+				<string>8841B4B5-E030-547D-AA1F-6C4A41A714A3</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4537,7 +4921,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Dictionary</string>
 						<key>OutputUUID</key>
-						<string>17E7EE0C-83BC-59EB-871D-73F1EFEBF1D4</string>
+						<string>8841B4B5-E030-547D-AA1F-6C4A41A714A3</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -4547,7 +4931,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFDictionaryKey</key>
 				<string>content</string>
 				<key>UUID</key>
-				<string>FE26B49B-68BB-5D34-9E7C-A8D09B9E17E7</string>
+				<string>6557236D-4FDA-5564-AC58-C9737F5ECBCB</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4565,7 +4949,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>0A6735EB-AEB8-5352-81DA-D397B3C18B98</string>
+				<string>349F7571-3151-568B-887D-79082C804858</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -4583,7 +4967,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 							<key>OutputName</key>
 							<string>Dictionary Value</string>
 							<key>OutputUUID</key>
-							<string>FE26B49B-68BB-5D34-9E7C-A8D09B9E17E7</string>
+							<string>6557236D-4FDA-5564-AC58-C9737F5ECBCB</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -4599,7 +4983,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFNumberActionNumber</key>
 				<string>0</string>
 				<key>UUID</key>
-				<string>21A1A1FF-E032-5D0A-B007-695B266D4D4E</string>
+				<string>4AAC154E-DF53-55D0-A51B-F715415ACC25</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4618,7 +5002,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Number</string>
 						<key>OutputUUID</key>
-						<string>21A1A1FF-E032-5D0A-B007-695B266D4D4E</string>
+						<string>4AAC154E-DF53-55D0-A51B-F715415ACC25</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -4639,7 +5023,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Dictionary Value</string>
 						<key>OutputUUID</key>
-						<string>FE26B49B-68BB-5D34-9E7C-A8D09B9E17E7</string>
+						<string>6557236D-4FDA-5564-AC58-C9737F5ECBCB</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -4653,7 +5037,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Dictionary Value</string>
 						<key>OutputUUID</key>
-						<string>FE26B49B-68BB-5D34-9E7C-A8D09B9E17E7</string>
+						<string>6557236D-4FDA-5564-AC58-C9737F5ECBCB</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -4661,7 +5045,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFCountType</key>
 				<string>Items</string>
 				<key>UUID</key>
-				<string>EBEAF7D2-25DF-5FC4-9F15-663114C4F9C7</string>
+				<string>0192D008-4012-5A1D-9EA0-3DC16864BC2F</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4681,7 +5065,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>C207DA2B-7C82-5CE8-9099-2E8F0B3B1852</string>
+				<string>C13D8AF9-440D-5C3C-A1F8-2DB953FABF29</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFRepeatCount</key>
@@ -4693,7 +5077,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Count</string>
 						<key>OutputUUID</key>
-						<string>EBEAF7D2-25DF-5FC4-9F15-663114C4F9C7</string>
+						<string>0192D008-4012-5A1D-9EA0-3DC16864BC2F</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -4720,7 +5104,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFMathOperand</key>
 				<string>1</string>
 				<key>UUID</key>
-				<string>012F0409-F785-57FB-B0E4-59C69691022F</string>
+				<string>2B4E16B6-C8A1-5B18-B178-D656BD046681</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4739,7 +5123,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Calculation Result</string>
 						<key>OutputUUID</key>
-						<string>012F0409-F785-57FB-B0E4-59C69691022F</string>
+						<string>2B4E16B6-C8A1-5B18-B178-D656BD046681</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -4760,7 +5144,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Dictionary Value</string>
 						<key>OutputUUID</key>
-						<string>FE26B49B-68BB-5D34-9E7C-A8D09B9E17E7</string>
+						<string>6557236D-4FDA-5564-AC58-C9737F5ECBCB</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -4780,7 +5164,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>BCDE028D-E58E-5B85-B100-6472BE1405C5</string>
+				<string>C0E6302A-E75B-56B1-A7C2-2E40522B1AE8</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4797,7 +5181,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Item from List</string>
 						<key>OutputUUID</key>
-						<string>BCDE028D-E58E-5B85-B100-6472BE1405C5</string>
+						<string>C0E6302A-E75B-56B1-A7C2-2E40522B1AE8</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -4807,7 +5191,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFDictionaryKey</key>
 				<string>text</string>
 				<key>UUID</key>
-				<string>48C27961-8728-5968-9797-5BE0A60E188E</string>
+				<string>CE0541EF-F8D6-5005-BFED-25561974F1A3</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4825,7 +5209,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>6931AE27-13A1-52CF-A85D-D61B0421CA32</string>
+				<string>20F96DBF-17B9-52E9-9BBC-D1A263F62058</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -4843,7 +5227,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 							<key>OutputName</key>
 							<string>Dictionary Value</string>
 							<key>OutputUUID</key>
-							<string>48C27961-8728-5968-9797-5BE0A60E188E</string>
+							<string>CE0541EF-F8D6-5005-BFED-25561974F1A3</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -4867,7 +5251,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Dictionary Value</string>
 						<key>OutputUUID</key>
-						<string>48C27961-8728-5968-9797-5BE0A60E188E</string>
+						<string>CE0541EF-F8D6-5005-BFED-25561974F1A3</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -4880,11 +5264,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>6931AE27-13A1-52CF-A85D-D61B0421CA32</string>
+				<string>20F96DBF-17B9-52E9-9BBC-D1A263F62058</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>74711EF1-BBED-5B16-8F0A-F4D9CB560824</string>
+				<string>5E12217A-75C8-57FD-B411-0602F3F61B05</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4893,11 +5277,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>C207DA2B-7C82-5CE8-9099-2E8F0B3B1852</string>
+				<string>C13D8AF9-440D-5C3C-A1F8-2DB953FABF29</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>CB7BAF36-65E7-58F3-B23E-4BDA777E9E42</string>
+				<string>6E8B903E-E795-5A86-A3DF-825C4816448E</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4906,7 +5290,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>0A6735EB-AEB8-5352-81DA-D397B3C18B98</string>
+				<string>349F7571-3151-568B-887D-79082C804858</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 			</dict>
@@ -4925,7 +5309,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Dictionary</string>
 						<key>OutputUUID</key>
-						<string>17E7EE0C-83BC-59EB-871D-73F1EFEBF1D4</string>
+						<string>8841B4B5-E030-547D-AA1F-6C4A41A714A3</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -4935,7 +5319,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFDictionaryKey</key>
 				<string>error</string>
 				<key>UUID</key>
-				<string>8841B4B5-E030-547D-AA1F-6C4A41A714A3</string>
+				<string>86458B75-C360-551F-9D53-DB8E04BC6D79</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4958,7 +5342,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 								<key>OutputName</key>
 								<string>Dictionary Value</string>
 								<key>OutputUUID</key>
-								<string>8841B4B5-E030-547D-AA1F-6C4A41A714A3</string>
+								<string>86458B75-C360-551F-9D53-DB8E04BC6D79</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -4975,11 +5359,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>0A6735EB-AEB8-5352-81DA-D397B3C18B98</string>
+				<string>349F7571-3151-568B-887D-79082C804858</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>6557236D-4FDA-5564-AC58-C9737F5ECBCB</string>
+				<string>2E04E2EF-4BDB-5CED-B162-E8FC87FFF88B</string>
 			</dict>
 		</dict>
 		<dict>
@@ -4988,11 +5372,40 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>DFD9AF0D-193E-532A-A1F2-BAAF38564474</string>
+				<string>6931AE27-13A1-52CF-A85D-D61B0421CA32</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>349F7571-3151-568B-887D-79082C804858</string>
+				<string>80D647B4-D1EB-57BD-9731-01A44F30885C</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Backup</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>CD841CC5-DDE4-58C6-9A2D-8836A4E12BB0</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5002,7 +5415,8 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Backup
-- A stored question is ready for Next question, so the Claude app is not needed</string>
+- A stored question is ready for Next question, so the Claude app is not needed
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5011,7 +5425,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>4AAC154E-DF53-55D0-A51B-F715415ACC25</string>
+				<string>DEFB7EF1-108B-5ADE-A5BB-BD2367CF1D36</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -5025,9 +5439,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Backup</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>CD841CC5-DDE4-58C6-9A2D-8836A4E12BB0</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -5039,12 +5455,42 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Reply</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>48C3D8CF-A72A-592D-89D4-BCFAEBCD1A85</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
 			<string>is.workflow.actions.comment</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Reply
-- NONE means there is no automatic reply, so use the free Claude app route</string>
+- NONE means there is no automatic reply, so use the free Claude app route
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5053,7 +5499,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>0192D008-4012-5A1D-9EA0-3DC16864BC2F</string>
+				<string>D4FC17FD-AC43-5775-B650-6CC25D7DACD9</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -5067,9 +5513,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Reply</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>48C3D8CF-A72A-592D-89D4-BCFAEBCD1A85</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -5123,7 +5571,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFURLActionURL</key>
 				<string>https://claude.ai/new</string>
 				<key>UUID</key>
-				<string>C13D8AF9-440D-5C3C-A1F8-2DB953FABF29</string>
+				<string>53465B9A-6A09-5741-9914-94FB205A0757</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5140,7 +5588,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>URL</string>
 						<key>OutputUUID</key>
-						<string>C13D8AF9-440D-5C3C-A1F8-2DB953FABF29</string>
+						<string>53465B9A-6A09-5741-9914-94FB205A0757</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -5168,7 +5616,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>2B4E16B6-C8A1-5B18-B178-D656BD046681</string>
+				<string>FB0E7CDD-6678-564B-A45B-89346B9B693F</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFMenuPrompt</key>
@@ -5186,7 +5634,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>2B4E16B6-C8A1-5B18-B178-D656BD046681</string>
+				<string>FB0E7CDD-6678-564B-A45B-89346B9B693F</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
@@ -5199,7 +5647,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>C0E6302A-E75B-56B1-A7C2-2E40522B1AE8</string>
+				<string>9CC2FE4B-EC5B-50B4-91F9-4ED9B212DDE2</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5218,7 +5666,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Clipboard</string>
 						<key>OutputUUID</key>
-						<string>C0E6302A-E75B-56B1-A7C2-2E40522B1AE8</string>
+						<string>9CC2FE4B-EC5B-50B4-91F9-4ED9B212DDE2</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -5231,7 +5679,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>2B4E16B6-C8A1-5B18-B178-D656BD046681</string>
+				<string>FB0E7CDD-6678-564B-A45B-89346B9B693F</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
@@ -5256,7 +5704,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>CE0541EF-F8D6-5005-BFED-25561974F1A3</string>
+				<string>95C8AF42-0F19-51CE-94F5-EE6CA59F33F9</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5275,7 +5723,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>CE0541EF-F8D6-5005-BFED-25561974F1A3</string>
+						<string>95C8AF42-0F19-51CE-94F5-EE6CA59F33F9</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -5288,11 +5736,40 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>2B4E16B6-C8A1-5B18-B178-D656BD046681</string>
+				<string>FB0E7CDD-6678-564B-A45B-89346B9B693F</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>20F96DBF-17B9-52E9-9BBC-D1A263F62058</string>
+				<string>9E44A5FE-AA06-5B23-8882-C861038007B6</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Reply</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>C2FC3955-2622-5FCE-8E5E-69A03FEF5C03</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5302,7 +5779,8 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Reply
-- Still the prompt means Claude's answer was never copied</string>
+- Still the prompt means Claude's answer was never copied
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5311,7 +5789,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>5E12217A-75C8-57FD-B411-0602F3F61B05</string>
+				<string>71432D54-1084-5B38-8FC8-74993A826B72</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -5325,9 +5803,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Reply</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>C2FC3955-2622-5FCE-8E5E-69A03FEF5C03</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -5355,7 +5835,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>6E8B903E-E795-5A86-A3DF-825C4816448E</string>
+				<string>9BAD2B28-5D0C-5C21-B2E1-BFE31B9351DA</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5374,7 +5854,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>6E8B903E-E795-5A86-A3DF-825C4816448E</string>
+						<string>9BAD2B28-5D0C-5C21-B2E1-BFE31B9351DA</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -5387,11 +5867,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>5E12217A-75C8-57FD-B411-0602F3F61B05</string>
+				<string>71432D54-1084-5B38-8FC8-74993A826B72</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>86458B75-C360-551F-9D53-DB8E04BC6D79</string>
+				<string>8B1FEF83-020A-524D-BD8C-B243F8E03069</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5400,11 +5880,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>0192D008-4012-5A1D-9EA0-3DC16864BC2F</string>
+				<string>D4FC17FD-AC43-5775-B650-6CC25D7DACD9</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>2E04E2EF-4BDB-5CED-B162-E8FC87FFF88B</string>
+				<string>B5733179-7A5C-5FA1-B385-30A3D58EBCE5</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5413,11 +5893,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>4AAC154E-DF53-55D0-A51B-F715415ACC25</string>
+				<string>DEFB7EF1-108B-5ADE-A5BB-BD2367CF1D36</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>80D647B4-D1EB-57BD-9731-01A44F30885C</string>
+				<string>2D725DBF-FC27-51F2-8A9E-90E7858FE3D3</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5454,7 +5934,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>CD841CC5-DDE4-58C6-9A2D-8836A4E12BB0</string>
+				<string>1C742A17-3319-50F4-BDD4-CB2269905173</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5473,7 +5953,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Updated Text</string>
 						<key>OutputUUID</key>
-						<string>CD841CC5-DDE4-58C6-9A2D-8836A4E12BB0</string>
+						<string>1C742A17-3319-50F4-BDD4-CB2269905173</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -5486,11 +5966,40 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>579DFD12-05DB-573A-BD7D-A17928CD5E3E</string>
+				<string>012F0409-F785-57FB-B0E4-59C69691022F</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>DEFB7EF1-108B-5ADE-A5BB-BD2367CF1D36</string>
+				<string>852DABA5-4551-5613-93A8-E05612FAFC6B</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Action</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>A1862794-6671-54D6-BD42-A7968D9B82C1</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5500,7 +6009,8 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>--- SHOW THE NEW QUESTION ---
-- Input uses Action</string>
+- Input uses Action
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5509,7 +6019,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>48C3D8CF-A72A-592D-89D4-BCFAEBCD1A85</string>
+				<string>34AB55A7-5F9C-5271-9878-01F96486EEE1</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -5523,9 +6033,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Action</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>A1862794-6671-54D6-BD42-A7968D9B82C1</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -5561,7 +6073,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>D4FC17FD-AC43-5775-B650-6CC25D7DACD9</string>
+				<string>5D1AD0FE-62AC-5041-9480-B5D509F4888E</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5580,7 +6092,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>D4FC17FD-AC43-5775-B650-6CC25D7DACD9</string>
+						<string>5D1AD0FE-62AC-5041-9480-B5D509F4888E</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -5627,7 +6139,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFMatchTextCaseSensitive</key>
 				<false/>
 				<key>UUID</key>
-				<string>53465B9A-6A09-5741-9914-94FB205A0757</string>
+				<string>9D401128-F800-5450-B6B5-2DE95B04504D</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5644,7 +6156,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Matches</string>
 						<key>OutputUUID</key>
-						<string>53465B9A-6A09-5741-9914-94FB205A0757</string>
+						<string>9D401128-F800-5450-B6B5-2DE95B04504D</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -5658,7 +6170,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Matches</string>
 						<key>OutputUUID</key>
-						<string>53465B9A-6A09-5741-9914-94FB205A0757</string>
+						<string>9D401128-F800-5450-B6B5-2DE95B04504D</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -5666,7 +6178,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFCountType</key>
 				<string>Items</string>
 				<key>UUID</key>
-				<string>FB0E7CDD-6678-564B-A45B-89346B9B693F</string>
+				<string>F96CF481-9B72-5C7C-8ECB-A47BA1EAE38D</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5685,7 +6197,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>9CC2FE4B-EC5B-50B4-91F9-4ED9B212DDE2</string>
+				<string>1E4BD334-7F8B-5F3B-B7CB-25EF6BBD23C4</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -5703,7 +6215,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 							<key>OutputName</key>
 							<string>Count</string>
 							<key>OutputUUID</key>
-							<string>FB0E7CDD-6678-564B-A45B-89346B9B693F</string>
+							<string>F96CF481-9B72-5C7C-8ECB-A47BA1EAE38D</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -5727,7 +6239,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Matches</string>
 						<key>OutputUUID</key>
-						<string>53465B9A-6A09-5741-9914-94FB205A0757</string>
+						<string>9D401128-F800-5450-B6B5-2DE95B04504D</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -5735,7 +6247,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFItemSpecifier</key>
 				<string>First Item</string>
 				<key>UUID</key>
-				<string>95C8AF42-0F19-51CE-94F5-EE6CA59F33F9</string>
+				<string>7FED7FE8-071B-5D6F-AEAC-FE0F20BC3654</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5754,7 +6266,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Item from List</string>
 						<key>OutputUUID</key>
-						<string>95C8AF42-0F19-51CE-94F5-EE6CA59F33F9</string>
+						<string>7FED7FE8-071B-5D6F-AEAC-FE0F20BC3654</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -5767,11 +6279,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>9CC2FE4B-EC5B-50B4-91F9-4ED9B212DDE2</string>
+				<string>1E4BD334-7F8B-5F3B-B7CB-25EF6BBD23C4</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>9E44A5FE-AA06-5B23-8882-C861038007B6</string>
+				<string>9267ADFC-FAD9-5A16-AC76-F13F841D15B6</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5808,7 +6320,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>C2FC3955-2622-5FCE-8E5E-69A03FEF5C03</string>
+				<string>1968D1AE-56B0-50C6-A269-004965E66858</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5829,7 +6341,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 								<key>OutputName</key>
 								<string>Updated Text</string>
 								<key>OutputUUID</key>
-								<string>C2FC3955-2622-5FCE-8E5E-69A03FEF5C03</string>
+								<string>1968D1AE-56B0-50C6-A269-004965E66858</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -5847,7 +6359,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>71432D54-1084-5B38-8FC8-74993A826B72</string>
+				<string>C29BAF58-2969-5658-A892-E0203B255C1B</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5868,7 +6380,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 								<key>OutputName</key>
 								<string>Updated Text</string>
 								<key>OutputUUID</key>
-								<string>71432D54-1084-5B38-8FC8-74993A826B72</string>
+								<string>C29BAF58-2969-5658-A892-E0203B255C1B</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -5886,7 +6398,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>9BAD2B28-5D0C-5C21-B2E1-BFE31B9351DA</string>
+				<string>F645C1E8-5963-5EBF-8365-507E5D447F0E</string>
 			</dict>
 		</dict>
 		<dict>
@@ -5905,7 +6417,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Updated Text</string>
 						<key>OutputUUID</key>
-						<string>9BAD2B28-5D0C-5C21-B2E1-BFE31B9351DA</string>
+						<string>F645C1E8-5963-5EBF-8365-507E5D447F0E</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -5928,7 +6440,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>8B1FEF83-020A-524D-BD8C-B243F8E03069</string>
+				<string>C9B1272C-85BC-51AE-9DC5-8A1C9D20CC52</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -5946,7 +6458,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 							<key>OutputName</key>
 							<string>Text</string>
 							<key>OutputUUID</key>
-							<string>3A9BEE59-7C23-5F0F-AA8E-EF9286812610</string>
+							<string>AE6EE12B-8E2C-5D08-B864-8D23820BC6CE</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -6001,11 +6513,40 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>8B1FEF83-020A-524D-BD8C-B243F8E03069</string>
+				<string>C9B1272C-85BC-51AE-9DC5-8A1C9D20CC52</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>B5733179-7A5C-5FA1-B385-30A3D58EBCE5</string>
+				<string>000E6C97-F559-55F5-8C72-1DED5D2AF7F5</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>New Question</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>BD30C829-ABE4-5FB5-8252-5D07C390B1D0</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6015,7 +6556,8 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses New Question
-- NONE means Claude's reply had no new question</string>
+- NONE means Claude's reply had no new question
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6024,7 +6566,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>2D725DBF-FC27-51F2-8A9E-90E7858FE3D3</string>
+				<string>B1495B19-A63A-5958-B5CD-95AC81DAFD2C</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -6038,9 +6580,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>New Question</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>BD30C829-ABE4-5FB5-8252-5D07C390B1D0</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -6079,7 +6623,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>2D725DBF-FC27-51F2-8A9E-90E7858FE3D3</string>
+				<string>B1495B19-A63A-5958-B5CD-95AC81DAFD2C</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 			</dict>
@@ -6144,7 +6688,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>1C742A17-3319-50F4-BDD4-CB2269905173</string>
+				<string>1233ABD2-9BC9-5F41-8256-3D8DF3942467</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6163,7 +6707,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>1C742A17-3319-50F4-BDD4-CB2269905173</string>
+						<string>1233ABD2-9BC9-5F41-8256-3D8DF3942467</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -6210,7 +6754,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>852DABA5-4551-5613-93A8-E05612FAFC6B</string>
+				<string>339E36CB-0187-5E5B-99C9-A2AC287E8182</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6237,7 +6781,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 								<key>OutputName</key>
 								<string>Text</string>
 								<key>OutputUUID</key>
-								<string>852DABA5-4551-5613-93A8-E05612FAFC6B</string>
+								<string>339E36CB-0187-5E5B-99C9-A2AC287E8182</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -6273,7 +6817,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 								<key>OutputName</key>
 								<string>Text</string>
 								<key>OutputUUID</key>
-								<string>852DABA5-4551-5613-93A8-E05612FAFC6B</string>
+								<string>339E36CB-0187-5E5B-99C9-A2AC287E8182</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -6284,7 +6828,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>A1862794-6671-54D6-BD42-A7968D9B82C1</string>
+				<string>30E05034-F599-518D-9963-E61C1EB46B1C</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6303,7 +6847,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>A1862794-6671-54D6-BD42-A7968D9B82C1</string>
+						<string>30E05034-F599-518D-9963-E61C1EB46B1C</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -6316,11 +6860,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>2D725DBF-FC27-51F2-8A9E-90E7858FE3D3</string>
+				<string>B1495B19-A63A-5958-B5CD-95AC81DAFD2C</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>34AB55A7-5F9C-5271-9878-01F96486EEE1</string>
+				<string>1E02093A-3B80-5B7C-A8B6-7A275B93E5AA</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6341,7 +6885,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>5D1AD0FE-62AC-5041-9480-B5D509F4888E</string>
+				<string>63364BF3-53F4-5EC1-8DC4-CA02F9F8B1E6</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6360,7 +6904,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>5D1AD0FE-62AC-5041-9480-B5D509F4888E</string>
+						<string>63364BF3-53F4-5EC1-8DC4-CA02F9F8B1E6</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -6373,11 +6917,40 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>48C3D8CF-A72A-592D-89D4-BCFAEBCD1A85</string>
+				<string>34AB55A7-5F9C-5271-9878-01F96486EEE1</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>9D401128-F800-5450-B6B5-2DE95B04504D</string>
+				<string>618588EC-3FF8-50FF-9017-5C92305FEC70</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Action</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>7F6025BF-635A-5A70-9FC2-AADC3F906328</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6387,7 +6960,8 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>--- SAVE AND SHOW THE SCORE ---
-- Input uses Action</string>
+- Input uses Action
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6396,7 +6970,7 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>F96CF481-9B72-5C7C-8ECB-A47BA1EAE38D</string>
+				<string>AA1DA22B-0BA3-5780-A17A-6969930ACEC3</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -6410,9 +6984,11 @@ The prompt is copied first, so your answer is never lost if the network fails.</
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Action</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>7F6025BF-635A-5A70-9FC2-AADC3F906328</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -6444,7 +7020,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFGetFilePath</key>
 				<string>interview_coach_log.csv</string>
 				<key>UUID</key>
-				<string>1E4BD334-7F8B-5F3B-B7CB-25EF6BBD23C4</string>
+				<string>A0A0BEA1-977F-51A8-B648-80F79AB9C54C</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6463,7 +7039,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>File</string>
 						<key>OutputUUID</key>
-						<string>1E4BD334-7F8B-5F3B-B7CB-25EF6BBD23C4</string>
+						<string>A0A0BEA1-977F-51A8-B648-80F79AB9C54C</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -6486,7 +7062,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>7FED7FE8-071B-5D6F-AEAC-FE0F20BC3654</string>
+				<string>0DD301B3-C1C0-5D84-B576-BEB43A85814F</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -6528,7 +7104,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>9267ADFC-FAD9-5A16-AC76-F13F841D15B6</string>
+				<string>E4CF168D-1C6D-53E0-83C5-CA965EBC1D3F</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6555,7 +7131,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 								<key>OutputName</key>
 								<string>Text</string>
 								<key>OutputUUID</key>
-								<string>9267ADFC-FAD9-5A16-AC76-F13F841D15B6</string>
+								<string>E4CF168D-1C6D-53E0-83C5-CA965EBC1D3F</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -6572,11 +7148,11 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>7FED7FE8-071B-5D6F-AEAC-FE0F20BC3654</string>
+				<string>0DD301B3-C1C0-5D84-B576-BEB43A85814F</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>1968D1AE-56B0-50C6-A269-004965E66858</string>
+				<string>15D82A53-E39F-5B0E-9F1C-84CD1A9929DD</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6597,7 +7173,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>C29BAF58-2969-5658-A892-E0203B255C1B</string>
+				<string>A4156C63-E797-5D89-8923-193551289019</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6616,7 +7192,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>C29BAF58-2969-5658-A892-E0203B255C1B</string>
+						<string>A4156C63-E797-5D89-8923-193551289019</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -6663,7 +7239,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFMatchTextCaseSensitive</key>
 				<false/>
 				<key>UUID</key>
-				<string>F645C1E8-5963-5EBF-8365-507E5D447F0E</string>
+				<string>5FB9C924-7ABC-5A28-949C-77B412104676</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6680,7 +7256,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Matches</string>
 						<key>OutputUUID</key>
-						<string>F645C1E8-5963-5EBF-8365-507E5D447F0E</string>
+						<string>5FB9C924-7ABC-5A28-949C-77B412104676</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -6694,7 +7270,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Matches</string>
 						<key>OutputUUID</key>
-						<string>F645C1E8-5963-5EBF-8365-507E5D447F0E</string>
+						<string>5FB9C924-7ABC-5A28-949C-77B412104676</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -6702,7 +7278,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFCountType</key>
 				<string>Items</string>
 				<key>UUID</key>
-				<string>C9B1272C-85BC-51AE-9DC5-8A1C9D20CC52</string>
+				<string>A86185C1-58BF-53D1-933C-4CD19EE096C2</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6721,7 +7297,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>000E6C97-F559-55F5-8C72-1DED5D2AF7F5</string>
+				<string>996C3A5E-187A-5DE9-900A-A764D758424B</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -6739,7 +7315,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 							<key>OutputName</key>
 							<string>Count</string>
 							<key>OutputUUID</key>
-							<string>C9B1272C-85BC-51AE-9DC5-8A1C9D20CC52</string>
+							<string>A86185C1-58BF-53D1-933C-4CD19EE096C2</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -6763,7 +7339,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Matches</string>
 						<key>OutputUUID</key>
-						<string>F645C1E8-5963-5EBF-8365-507E5D447F0E</string>
+						<string>5FB9C924-7ABC-5A28-949C-77B412104676</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -6771,7 +7347,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFItemSpecifier</key>
 				<string>First Item</string>
 				<key>UUID</key>
-				<string>BD30C829-ABE4-5FB5-8252-5D07C390B1D0</string>
+				<string>B0C55CED-FC04-579D-A770-7486CED14846</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6790,7 +7366,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Item from List</string>
 						<key>OutputUUID</key>
-						<string>BD30C829-ABE4-5FB5-8252-5D07C390B1D0</string>
+						<string>B0C55CED-FC04-579D-A770-7486CED14846</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -6803,11 +7379,11 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>000E6C97-F559-55F5-8C72-1DED5D2AF7F5</string>
+				<string>996C3A5E-187A-5DE9-900A-A764D758424B</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>B1495B19-A63A-5958-B5CD-95AC81DAFD2C</string>
+				<string>B7B5ABE6-E95B-59BA-B899-A405C67AAB0E</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6844,7 +7420,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>1233ABD2-9BC9-5F41-8256-3D8DF3942467</string>
+				<string>666F459C-3F2C-55FE-90F4-7CAB5A44620A</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6865,7 +7441,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 								<key>OutputName</key>
 								<string>Updated Text</string>
 								<key>OutputUUID</key>
-								<string>1233ABD2-9BC9-5F41-8256-3D8DF3942467</string>
+								<string>666F459C-3F2C-55FE-90F4-7CAB5A44620A</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -6883,7 +7459,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>339E36CB-0187-5E5B-99C9-A2AC287E8182</string>
+				<string>61B93A4D-DA17-59C3-A23A-887A7860B0DF</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6904,7 +7480,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 								<key>OutputName</key>
 								<string>Updated Text</string>
 								<key>OutputUUID</key>
-								<string>339E36CB-0187-5E5B-99C9-A2AC287E8182</string>
+								<string>61B93A4D-DA17-59C3-A23A-887A7860B0DF</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -6922,7 +7498,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 				<key>WFReplaceTextCaseSensitive</key>
 				<true/>
 				<key>UUID</key>
-				<string>30E05034-F599-518D-9963-E61C1EB46B1C</string>
+				<string>AAE4A27F-41FB-5B42-8DC8-C58AAC123F47</string>
 			</dict>
 		</dict>
 		<dict>
@@ -6941,7 +7517,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 						<key>OutputName</key>
 						<string>Updated Text</string>
 						<key>OutputUUID</key>
-						<string>30E05034-F599-518D-9963-E61C1EB46B1C</string>
+						<string>AAE4A27F-41FB-5B42-8DC8-C58AAC123F47</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -7016,7 +7592,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>1E02093A-3B80-5B7C-A8B6-7A275B93E5AA</string>
+				<string>011163A6-AD28-590E-A54A-DE9F84487C1B</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7043,7 +7619,7 @@ The log lives in Files &gt; iCloud Drive &gt; Shortcuts &gt; interview_coach_log
 								<key>OutputName</key>
 								<string>Text</string>
 								<key>OutputUUID</key>
-								<string>1E02093A-3B80-5B7C-A8B6-7A275B93E5AA</string>
+								<string>011163A6-AD28-590E-A54A-DE9F84487C1B</string>
 							</dict>
 						</dict>
 						<key>string</key>
@@ -7106,7 +7682,7 @@ Score: ￼ / 10
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>63364BF3-53F4-5EC1-8DC4-CA02F9F8B1E6</string>
+				<string>62E047ED-963D-5B01-8302-F701A65D1D55</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7123,7 +7699,7 @@ Score: ￼ / 10
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>63364BF3-53F4-5EC1-8DC4-CA02F9F8B1E6</string>
+						<string>62E047ED-963D-5B01-8302-F701A65D1D55</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -7142,11 +7718,40 @@ Score: ￼ / 10
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>F96CF481-9B72-5C7C-8ECB-A47BA1EAE38D</string>
+				<string>AA1DA22B-0BA3-5780-A17A-6969930ACEC3</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>618588EC-3FF8-50FF-9017-5C92305FEC70</string>
+				<string>22245710-34D7-5A62-9916-ECFB796B7950</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Action</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>E5909E1A-4F08-574C-A5E1-550BC924B7C2</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7156,7 +7761,8 @@ Score: ￼ / 10
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>--- SHOW THE IDEAL ANSWER ---
-- Input uses Action</string>
+- Input uses Action
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7165,7 +7771,7 @@ Score: ￼ / 10
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>7F6025BF-635A-5A70-9FC2-AADC3F906328</string>
+				<string>E2E4CD85-1EBD-551A-8201-FB06009C3017</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -7179,9 +7785,11 @@ Score: ￼ / 10
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Action</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>E5909E1A-4F08-574C-A5E1-550BC924B7C2</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -7193,12 +7801,42 @@ Score: ￼ / 10
 		</dict>
 		<dict>
 			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>Type</key>
+								<string>Variable</string>
+								<key>VariableName</key>
+								<string>Plain Reply</string>
+							</dict>
+						</dict>
+						<key>string</key>
+						<string>￼</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+				<key>UUID</key>
+				<string>2B62FFE6-8AD0-5FBD-A3B3-AC4B512C7788</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
 			<string>is.workflow.actions.comment</string>
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>WFCommentActionText</key>
 				<string>- Input uses Plain Reply
-- Without a reply, go back to the question menu</string>
+- Without a reply, go back to the question menu
+- Input is the output of the action just above, which holds that variable</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7207,7 +7845,7 @@ Score: ￼ / 10
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>AA1DA22B-0BA3-5780-A17A-6969930ACEC3</string>
+				<string>52C7FAB1-F376-587C-BBD9-D5BF7B2F233D</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFCondition</key>
@@ -7221,9 +7859,11 @@ Score: ￼ / 10
 						<key>Value</key>
 						<dict>
 							<key>Type</key>
-							<string>Variable</string>
-							<key>VariableName</key>
-							<string>Plain Reply</string>
+							<string>ActionOutput</string>
+							<key>OutputName</key>
+							<string>Text</string>
+							<key>OutputUUID</key>
+							<string>2B62FFE6-8AD0-5FBD-A3B3-AC4B512C7788</string>
 						</dict>
 						<key>WFSerializationType</key>
 						<string>WFTextTokenAttachment</string>
@@ -7274,7 +7914,7 @@ Score: ￼ / 10
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>A0A0BEA1-977F-51A8-B648-80F79AB9C54C</string>
+				<string>D0AE0D84-8780-5D9B-8AAF-9D8F3A4C492F</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7293,7 +7933,7 @@ Score: ￼ / 10
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>A0A0BEA1-977F-51A8-B648-80F79AB9C54C</string>
+						<string>D0AE0D84-8780-5D9B-8AAF-9D8F3A4C492F</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -7306,7 +7946,7 @@ Score: ￼ / 10
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>AA1DA22B-0BA3-5780-A17A-6969930ACEC3</string>
+				<string>52C7FAB1-F376-587C-BBD9-D5BF7B2F233D</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 			</dict>
@@ -7356,7 +7996,7 @@ Score: ￼ / 10
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>0DD301B3-C1C0-5D84-B576-BEB43A85814F</string>
+				<string>A91F65EC-CE91-5AEF-BC12-9897B48E5D3A</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7373,7 +8013,7 @@ Score: ￼ / 10
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>0DD301B3-C1C0-5D84-B576-BEB43A85814F</string>
+						<string>A91F65EC-CE91-5AEF-BC12-9897B48E5D3A</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -7398,7 +8038,7 @@ Score: ￼ / 10
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>E4CF168D-1C6D-53E0-83C5-CA965EBC1D3F</string>
+				<string>5A680129-C405-5A92-BDF1-08FAC21D8A82</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7417,7 +8057,7 @@ Score: ￼ / 10
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>E4CF168D-1C6D-53E0-83C5-CA965EBC1D3F</string>
+						<string>5A680129-C405-5A92-BDF1-08FAC21D8A82</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -7439,7 +8079,7 @@ Score: ￼ / 10
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>15D82A53-E39F-5B0E-9F1C-84CD1A9929DD</string>
+				<string>65F0F09D-AA12-5C78-AA74-3A8D8965E1AD</string>
 				<key>WFControlFlowMode</key>
 				<integer>0</integer>
 				<key>WFMenuPrompt</key>
@@ -7458,7 +8098,7 @@ Score: ￼ / 10
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>15D82A53-E39F-5B0E-9F1C-84CD1A9929DD</string>
+				<string>65F0F09D-AA12-5C78-AA74-3A8D8965E1AD</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
@@ -7516,7 +8156,7 @@ Say it in your own words. Tap OK to start, then tap the microphone when you fini
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>A4156C63-E797-5D89-8923-193551289019</string>
+				<string>6D017C6B-8403-5A05-9551-1C6C3BE4C094</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7535,7 +8175,7 @@ Say it in your own words. Tap OK to start, then tap the microphone when you fini
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>A4156C63-E797-5D89-8923-193551289019</string>
+						<string>6D017C6B-8403-5A05-9551-1C6C3BE4C094</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -7548,7 +8188,7 @@ Say it in your own words. Tap OK to start, then tap the microphone when you fini
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>15D82A53-E39F-5B0E-9F1C-84CD1A9929DD</string>
+				<string>65F0F09D-AA12-5C78-AA74-3A8D8965E1AD</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
@@ -7573,7 +8213,7 @@ Say it in your own words. Tap OK to start, then tap the microphone when you fini
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>5FB9C924-7ABC-5A28-949C-77B412104676</string>
+				<string>20314D99-66BB-503C-8223-3C86BC581804</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7592,7 +8232,7 @@ Say it in your own words. Tap OK to start, then tap the microphone when you fini
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>5FB9C924-7ABC-5A28-949C-77B412104676</string>
+						<string>20314D99-66BB-503C-8223-3C86BC581804</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -7605,7 +8245,7 @@ Say it in your own words. Tap OK to start, then tap the microphone when you fini
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>15D82A53-E39F-5B0E-9F1C-84CD1A9929DD</string>
+				<string>65F0F09D-AA12-5C78-AA74-3A8D8965E1AD</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 				<key>WFMenuItemTitle</key>
@@ -7630,7 +8270,7 @@ Say it in your own words. Tap OK to start, then tap the microphone when you fini
 					<string>WFTextTokenString</string>
 				</dict>
 				<key>UUID</key>
-				<string>A86185C1-58BF-53D1-933C-4CD19EE096C2</string>
+				<string>9144474A-273F-5307-B247-D636480E5192</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7649,7 +8289,7 @@ Say it in your own words. Tap OK to start, then tap the microphone when you fini
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>A86185C1-58BF-53D1-933C-4CD19EE096C2</string>
+						<string>9144474A-273F-5307-B247-D636480E5192</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenAttachment</string>
@@ -7662,11 +8302,11 @@ Say it in your own words. Tap OK to start, then tap the microphone when you fini
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>15D82A53-E39F-5B0E-9F1C-84CD1A9929DD</string>
+				<string>65F0F09D-AA12-5C78-AA74-3A8D8965E1AD</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>996C3A5E-187A-5DE9-900A-A764D758424B</string>
+				<string>B050B636-52F2-5394-9DB3-5DB6D0EB0231</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7675,11 +8315,11 @@ Say it in your own words. Tap OK to start, then tap the microphone when you fini
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>AA1DA22B-0BA3-5780-A17A-6969930ACEC3</string>
+				<string>52C7FAB1-F376-587C-BBD9-D5BF7B2F233D</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>B0C55CED-FC04-579D-A770-7486CED14846</string>
+				<string>22D2B49F-2E32-5C7C-A8D3-EB0E1B570FAA</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7688,11 +8328,11 @@ Say it in your own words. Tap OK to start, then tap the microphone when you fini
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>7F6025BF-635A-5A70-9FC2-AADC3F906328</string>
+				<string>E2E4CD85-1EBD-551A-8201-FB06009C3017</string>
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>B7B5ABE6-E95B-59BA-B899-A405C67AAB0E</string>
+				<string>86EA3A18-8718-5363-AFDC-6AE9A3DA0A66</string>
 			</dict>
 		</dict>
 		<dict>
@@ -7705,7 +8345,7 @@ Say it in your own words. Tap OK to start, then tap the microphone when you fini
 				<key>WFControlFlowMode</key>
 				<integer>2</integer>
 				<key>UUID</key>
-				<string>666F459C-3F2C-55FE-90F4-7CAB5A44620A</string>
+				<string>3E9827F4-149A-5C50-A90E-E7813A958946</string>
 			</dict>
 		</dict>
 	</array>
